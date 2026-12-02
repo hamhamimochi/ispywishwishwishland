@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #313338;
+  color: #f2f3f5;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- 左側：伺服器列 ---------- */
+.server-bar {
+  width: 72px;
+  background: #1e1f22;
+  padding: 12px;
+}
+
+.server-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #eb20b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* ---------- 頻道列表 ---------- */
+.sidebar {
+  width: 240px;
+  background: #2b2d31;
+  padding: 20px 12px;
+  overflow-y: auto;
+}
+
+.server-name {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 4px 8px 24px;
+}
+
+.category {
+  color: #949ba4;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 20px 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-arrow {
+  font-size: 14px;
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+}
+
+.channel-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.channel-group.collapsed .channel-list {
+  display: none;
+}
+
+.channel-group.collapsed .category-arrow {
+  transform: rotate(-90deg);
+}
+
+.channel {
+  padding: 9px 10px;
+  border-radius: 5px;
+  color: #b5bac1;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.channel.active {
+  background: #404249;
+  color: #ffffff;
+}
+
+/* ---------- 聊天區 ---------- */
+.chat-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid #26272b;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 4px 8px;
+}
+
+.message:hover {
+  background: #2e3035;
+  border-radius: 4px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eb20b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #fff;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.message-content {
+  min-width: 0;
+}
+
+.message-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.username {
+  font-weight: bold;
+  color: #677C89;
+}
+
+.timestamp {
+  font-size: 12px;
+  color: #949ba4;
+  font-weight: 400;
+}
+
+.message-text {
+  color: #dbdee1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.message-image {
+  display: block;
+  max-width: min(400px, 100%);
+  max-height: 400px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.ascii-art {
+  white-space: pre-wrap;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 手機選單按鈕：桌機版隱藏 */
+.menu-toggle {
+  display: none;
+}
+
+/* ---------- 手機版 ---------- */
+@media (max-width: 600px) {
+  .server-bar {
+    display: none;
+  }
+
+  .app {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    margin-right: 12px;
+  }
+
+  .chat-header {
+    padding: 0 12px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar.open {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 220px;
+    z-index: 10;
+    background: #2b2d31;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+  }
+
+  .chat-area {
+    min-width: 0;
+    width: 100%;
+  }
+}
