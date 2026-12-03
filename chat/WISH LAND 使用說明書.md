@@ -33,8 +33,6 @@
 
 以上就是 WISH LAND 的介紹。
 
-!\[F8D8D32D-1645-4AA1-9D12-5036B91287B8.jpeg](F8D8D32D-1645-4AA1-9D12-5036B91287B8.jpeg)
-
 
 
 **WISH LAND 2026年9月30日 下午9:00**
@@ -59,22 +57,21 @@
 **WISH LAND 2026年10月2日 下午4:25**
 
 [@everyone
-드디어 자신의 감정이 사랑임을 깨달았습니다. 이제 보다 적극적으로 행동하기 시작합니다.](https://discord.com/channels/1552879881732497531/1552987259811401748/1555495909394096169)
+少年們終於意識到自己的情感就是愛。他們開始更積極地採取行動了。](https://discord.com/channels/1552879881732497531/1552987259811401748/1555495909394096169)
 
-少年們終於意識到自己的情感就是愛。他們開始更積極地採取行動了。
 
-\[[https://drive.google.com/file/d/1xg9oo7GQwhZSlXdfy-caNTi7lhtoZh9S/view?usp=drive\_link](https://drive.google.com/file/d/1xg9oo7GQwhZSlXdfy-caNTi7lhtoZh9S/view?usp=drive_link)](https://drive.google.com/file/d/1xg9oo7GQwhZSlXdfy-caNTi7lhtoZh9S/view?usp=drive\_link)
 
-\[[https://drive.google.com/file/d/18Ti4Ss6Ae1o2SmOleUxBq4dRHsIVgXSb/view?usp=drive\_link](https://drive.google.com/file/d/18Ti4Ss6Ae1o2SmOleUxBq4dRHsIVgXSb/view?usp=drive_link)](https://drive.google.com/file/d/18Ti4Ss6Ae1o2SmOleUxBq4dRHsIVgXSb/view?usp=drive\_link)
+[![ryolovesyou.jpg](ryolovesyou.jpg)](https://drive.google.com/file/d/1xg9oo7GQwhZSlXdfy-caNTi7lhtoZh9S/view?usp=drive\_link)
 
-\[[https://drive.google.com/file/d/1P86vhxSV9g\_xG9mqSYhWPf8-MKOQHPNr/view?usp=drive\_link](https://drive.google.com/file/d/1P86vhxSV9g_xG9mqSYhWPf8-MKOQHPNr/view?usp=drive_link)](https://drive.google.com/file/d/1P86vhxSV9g\_xG9mqSYhWPf8-MKOQHPNr/view?usp=drive\_link)
+[![sionlovesyou.jpg](sionlovesyou.jpg)](https://drive.google.com/file/d/18Ti4Ss6Ae1o2SmOleUxBq4dRHsIVgXSb/view?usp=drive\_link)
 
-\[[https://drive.google.com/file/d/1QtcKnI5dBmwIKCtyLoDOYqD4EOnl9zZ0/view?usp=drive\_link](https://drive.google.com/file/d/1QtcKnI5dBmwIKCtyLoDOYqD4EOnl9zZ0/view?usp=drive_link)](https://drive.google.com/file/d/1QtcKnI5dBmwIKCtyLoDOYqD4EOnl9zZ0/view?usp=drive\_link)
+[![rikulovesyou.jpg](rikulovesyou.jpg)](https://drive.google.com/file/d/1P86vhxSV9g\_xG9mqSYhWPf8-MKOQHPNr/view?usp=drive\_link)
 
-\[[https://drive.google.com/file/d/1YCLtV46SqDIysI\_4z9a\_CCSBwpIyEH7L/view?usp=drive\_link](https://drive.google.com/file/d/1YCLtV46SqDIysI_4z9a_CCSBwpIyEH7L/view?usp=drive_link)](https://drive.google.com/file/d/1YCLtV46SqDIysI\_4z9a\_CCSBwpIyEH7L/view?usp=drive\_link)
+[![sakuyalovesyou.jpg](sakuyalovesyou.jpg)](https://drive.google.com/file/d/1QtcKnI5dBmwIKCtyLoDOYqD4EOnl9zZ0/view?usp=drive\_link)
 
-\[[https://drive.google.com/file/d/1RiXqubve3-hFwaKQRqaYlY9qE5Vcc809/view?usp=drive\_link](https://drive.google.com/file/d/1RiXqubve3-hFwaKQRqaYlY9qE5Vcc809/view?usp=drive_link)](https://drive.google.com/file/d/1RiXqubve3-hFwaKQRqaYlY9qE5Vcc809/view?usp=drive\_link)
+[![jaeheelovesyou.jpg](jaeheelovesyou.jpg)](https://drive.google.com/file/d/1YCLtV46SqDIysI\_4z9a\_CCSBwpIyEH7L/view?usp=drive\_link)
 
+[![yushilovesyou.jpg](yushilovesyou.jpg)](https://drive.google.com/file/d/1RiXqubve3-hFwaKQRqaYlY9qE5Vcc809/view?usp=drive\_link)
 
 
 

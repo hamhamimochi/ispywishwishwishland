@@ -1,71 +1,197 @@
+/* =====================================================
+   顏色設定（白色主題）。要換顏色只改這裡
+   ===================================================== */
+:root {
+  --bg-main: #ffffff;
+  --bg-sidebar: #f2f3f5;
+  --bg-server-bar: #e3e5e8;
+  --bg-message-hover: #f7f8f9;
+  --bg-channel-hover: #e8e9eb;
+  --bg-channel-active: #d9dadc;
+  --bg-note: #eceef0;
+  --bg-embed: #e3e5e8;
+
+  --text-normal: #313338;
+  --text-strong: #060607;
+  --text-muted: #5c5e66;
+  --text-timestamp: #6d6f78;
+  --text-username: #677C89;
+  --text-link: #006ce7;
+
+  --border: #e3e5e8;
+  --quote-bar: #c4c9ce;
+  --scrollbar: #c4c9ce;
+
+  --mention-bg: rgba(88, 101, 242, 0.15);
+  --mention-text: #3c45a5;
+  --mention-hover-bg: #5865f2;
+  --mention-hover-text: #ffffff;
+
+  --accent: #eb20b5;
+
+  color-scheme: light dark;
+}
+
+/* 系統設成深色模式時，自動換成深色主題 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-main: #313338;
+    --bg-sidebar: #2b2d31;
+    --bg-server-bar: #1e1f22;
+    --bg-message-hover: #2e3035;
+    --bg-channel-hover: #35373c;
+    --bg-channel-active: #404249;
+    --bg-note: #3a3c42;
+    --bg-embed: #1e1f22;
+
+    --text-normal: #dbdee1;
+    --text-strong: #f2f3f5;
+    --text-muted: #949ba4;
+    --text-timestamp: #949ba4;
+    --text-username: #677C89;
+    --text-link: #00a8fc;
+
+    --border: #1f2023;
+    --quote-bar: #4e5058;
+    --scrollbar: #1a1b1e;
+
+    --mention-bg: rgba(88, 101, 242, 0.3);
+    --mention-text: #c9cdfb;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  font-family: Arial, "Noto Sans TC", sans-serif;
-  background: #313338;
-  color: #f2f3f5;
   width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
+  overscroll-behavior-x: none; /* 手機左右滑動時不要晃動 */
+}
+
+body {
+  font-family: "gg sans", "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-normal);
 }
 
 .app {
   display: flex;
   height: 100vh;
+  height: 100dvh; /* 手機瀏覽器網址列會伸縮，用 dvh 比較穩 */
+  width: 100%;
   overflow: hidden;
 }
 
 /* ---------- 左側：伺服器列 ---------- */
 .server-bar {
+  position: relative;
   width: 72px;
-  background: #1e1f22;
+  background: var(--bg-server-bar);
   padding: 12px;
+  flex-shrink: 0;
+}
+
+/* 目前所在伺服器的小指示條（跟 Discord 一樣） */
+.server-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 4px;
+  height: 32px;
+  background: var(--text-strong);
+  border-radius: 0 4px 4px 0;
 }
 
 .server-icon {
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  background: #eb20b5;
+  background: var(--accent);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.server-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ---------- 頻道列表 ---------- */
 .sidebar {
   width: 240px;
-  background: #2b2d31;
-  padding: 20px 12px;
+  background: var(--bg-sidebar);
+  padding: 0 0 20px;
   overflow-y: auto;
+  flex-shrink: 0;
 }
 
 .server-name {
-  font-size: 20px;
-  font-weight: bold;
-  margin: 4px 8px 24px;
-}
-
-.category {
-  color: #949ba4;
-  font-size: 12px;
-  font-weight: bold;
-  margin: 20px 8px 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 48px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+}
+
+.channel-group {
+  padding: 0 8px;
+}
+
+/* 分類標題：箭頭在文字前面 */
+.category {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin: 18px 0 4px 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   user-select: none;
 }
 
+.category:hover {
+  color: var(--text-strong);
+}
+
+/* 用 CSS 畫箭頭，不再依賴文字符號 */
 .category-arrow {
-  font-size: 14px;
-  margin-left: 8px;
-  transition: transform 0.2s ease;
+  font-size: 0;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 3px 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.channel-group.collapsed .category-arrow {
+  transform: rotate(-45deg);
+  margin-bottom: 0;
 }
 
 .channel-list {
@@ -77,60 +203,76 @@ body {
   display: none;
 }
 
-.channel-group.collapsed .category-arrow {
-  transform: rotate(-90deg);
-}
-
 .channel {
-  padding: 9px 10px;
-  border-radius: 5px;
-  color: #b5bac1;
-  margin-bottom: 4px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  margin-bottom: 2px;
   cursor: pointer;
 }
 
+.channel:hover {
+  background: var(--bg-channel-hover);
+  color: var(--text-strong);
+}
+
 .channel.active {
-  background: #404249;
-  color: #ffffff;
+  background: var(--bg-channel-active);
+  color: var(--text-strong);
 }
 
 /* ---------- 聊天區 ---------- */
 .chat-area {
   flex: 1;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .chat-header {
-  height: 60px;
+  height: 48px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  padding: 0 24px;
-  border-bottom: 1px solid #26272b;
-  font-size: 20px;
-  font-weight: bold;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
 .chat-messages {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  padding: 24px;
+  padding: 16px 0 24px;
   display: flex;
   flex-direction: column;
+}
+
+#markdown-messages {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .message {
   display: flex;
   gap: 16px;
-  margin-bottom: 20px;
-  padding: 4px 8px;
+  margin-top: 8px;
+  padding: 6px 16px;
+  max-width: 100%;
 }
 
 .message:hover {
-  background: #2e3035;
-  border-radius: 4px;
+  background: var(--bg-message-hover);
 }
 
 .avatar {
@@ -138,12 +280,13 @@ body {
   height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #eb20b5;
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   color: #fff;
+  margin-top: 2px;
 }
 
 .avatar img {
@@ -155,42 +298,120 @@ body {
 }
 
 .message-content {
+  flex: 1;
   min-width: 0;
+  max-width: 100%;
 }
 
 .message-info {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 .username {
-  font-weight: bold;
-  color: #677C89;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-username);
 }
 
 .timestamp {
   font-size: 12px;
-  color: #949ba4;
+  color: var(--text-timestamp);
   font-weight: 400;
 }
 
 .message-text {
-  color: #dbdee1;
-  font-size: 14px;
-  line-height: 1.5;
+  color: var(--text-normal);
+  font-size: 16px;
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.message-text a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+.message-text a:hover {
+  text-decoration: underline;
+}
+
+/* @成員、#頻道 提及標籤 */
+.mention {
+  display: inline;
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--mention-bg);
+  color: var(--mention-text);
+  font-weight: 500;
+}
+
+.mention + .mention {
+  margin-left: 6px;
+}
+
+/* 點得下去的提及標籤 */
+.mention.is-link {
+  cursor: pointer;
+}
+
+.mention.is-link:hover {
+  background: var(--mention-hover-bg);
+  color: var(--mention-hover-text);
+}
+
+/* 全形括號包起來的說明文字：灰底 */
+.note {
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--bg-note);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 嵌入的 Google Drive 影片 */
+.message-embed {
+  display: block;
+  width: min(400px, 100%);
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  margin-top: 8px;
+  background: var(--bg-embed);
+}
+
+/* 引用區塊（About WISH LAND） */
+.message-quote {
+  margin: 20px 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--quote-bar);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  color: var(--text-strong);
+}
+
+.empty-notice {
+  padding: 48px 16px;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: pre-line;
 }
 
 .message-image {
   display: block;
   max-width: min(400px, 100%);
-  max-height: 400px;
+  max-height: 350px;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 8px;
-  margin-top: 8px;
+  margin: 8px 0;
 }
 
 .ascii-art {
@@ -198,6 +419,24 @@ body {
   font-family: monospace;
   font-size: 14px;
   line-height: 1.5;
+}
+
+/* ---------- 細捲軸 ---------- */
+.chat-messages,
+.sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+.chat-messages::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 4px;
 }
 
 /* 手機選單按鈕：桌機版隱藏 */
@@ -221,7 +460,7 @@ body {
     justify-content: center;
     background: transparent;
     border: none;
-    color: white;
+    color: var(--text-strong);
     font-size: 22px;
     cursor: pointer;
     margin-right: 12px;
@@ -231,22 +470,30 @@ body {
     padding: 0 12px;
   }
 
+  .message {
+    padding: 6px 12px;
+    gap: 12px;
+  }
+
+  .message-quote {
+    font-size: 20px;
+  }
+
   .sidebar {
     display: none;
   }
 
   .sidebar.open {
-    display: flex;
+    display: block;
     position: absolute;
     top: 0;
     bottom: 0;
     left: 0;
-    width: 220px;
+    width: 240px;
     z-index: 10;
-    background: #2b2d31;
-    flex-direction: column;
-    align-items: stretch;
+    background: var(--bg-sidebar);
     overflow-y: auto;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.12);
   }
 
   .chat-area {
