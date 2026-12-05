@@ -10,14 +10,59 @@
 
 <body>
   <div class="app">
+
+    <!-- 最左邊的伺服器列 -->
     <aside class="server-bar">
-      <div class="server-icon">
-       <img src="images/server-icon.jpg" alt="WISH LAND">
-  </div>
+      <button class="rail-button" type="button" aria-label="私訊">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+          <path d="M4.5 3h15A2.5 2.5 0 0 1 22 5.5v10a2.5 2.5 0 0 1-2.5 2.5H13l-4.2 3.4c-.5.4-1.3.1-1.3-.6V18H4.5A2.5 2.5 0 0 1 2 15.5v-10A2.5 2.5 0 0 1 4.5 3z" />
+        </svg>
+      </button>
+
+      <div class="rail-divider"></div>
+
+      <div class="server-item">
+        <div class="server-icon">
+          <!-- 伺服器圖片：檔名不同的話改這裡的 src -->
+          <img src="images/server-icon.jpg" alt="WISH LAND" onerror="this.replaceWith('W')">
+        </div>
+      </div>
+
+      <button class="rail-button add" type="button" aria-label="新增伺服器">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="currentColor" />
+          <path class="plus-mark" d="M12 7.5v9M7.5 12h9" fill="none" />
+        </svg>
+      </button>
     </aside>
 
+    <!-- 頻道列表 -->
     <aside class="sidebar">
+      <!-- 橫幅圖片：放 images/banner.jpg；沒有這張圖就自動隱藏 -->
+      <div class="server-banner">
+        <img src="images/banner.jpg" alt="" onerror="this.parentElement.remove()">
+      </div>
+
       <div class="server-name">WISH LAND</div>
+
+      <div class="sidebar-tools">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.5 15.5L21 21" />
+          </svg>
+          <span>Search</span>
+        </div>
+        <div class="invite-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <circle cx="9.5" cy="8" r="3.6" />
+            <path d="M2.5 20c0-3.6 3.1-6 7-6s7 2.4 7 6z" />
+            <path d="M19 6v6M16 9h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
 
       <div class="channel-group">
         <div class="category">
@@ -25,7 +70,7 @@
           <span class="category-arrow">⌄</span>
         </div>
         <div class="channel-list">
-          <div class="channel"># 𝖶𝖨𝖲𝖧-𝖫𝖠𝖭𝖣-사용설명서</div>
+          <div class="channel"><span class="hash">#</span> 𝖶𝖨𝖲𝖧-𝖫𝖠𝖭𝖣-사용설명서</div>
         </div>
       </div>
 
@@ -35,7 +80,7 @@
           <span class="category-arrow">⌄</span>
         </div>
         <div class="channel-list">
-          <div class="channel active"># 다들뭐해</div>
+          <div class="channel active"><span class="hash">#</span> 다들뭐해</div>
         </div>
       </div>
 
@@ -45,16 +90,17 @@
           <span class="category-arrow">⌄</span>
         </div>
         <div class="channel-list">
-          <div class="channel"># SION ♡</div>
-          <div class="channel"># RIKU ♡</div>
-          <div class="channel"># YUSHI ♡</div>
-          <div class="channel"># JAEHEE ♡</div>
-          <div class="channel"># RYO ♡</div>
-          <div class="channel"># SAKUYA ♡</div>
+          <div class="channel"><span class="hash">#</span> SION♡</div>
+          <div class="channel"><span class="hash">#</span> RIKU♡</div>
+          <div class="channel"><span class="hash">#</span> YUSHI♡</div>
+          <div class="channel"><span class="hash">#</span> JAEHEE♡</div>
+          <div class="channel"><span class="hash">#</span> RYO♡</div>
+          <div class="channel"><span class="hash">#</span> SAKUYA♡</div>
         </div>
       </div>
     </aside>
 
+    <!-- 聊天區 -->
     <main class="chat-area">
       <header class="chat-header">
         <button class="menu-toggle" id="menu-toggle" aria-label="開啟選單">☰</button>
