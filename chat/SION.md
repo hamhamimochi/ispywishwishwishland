@@ -15,7 +15,7 @@
 @everyone
 hello?
 
-![헬로.gif](%F0%9D%96%B2%F0%9D%96%A8%F0%9D%96%AE%F0%9D%96%AD%E2%99%A1/%ED%97%AC%EB%A1%9C.gif)
+![헬로.jpg](%F0%9D%96%B2%F0%9D%96%A8%F0%9D%96%AE%F0%9D%96%AD%E2%99%A1/%ED%97%AC%EB%A1%9C.gif)
 
 ~♡
 [https://www.instagram.com/reel/Dd_EbO6pzp0/](https://www.instagram.com/reel/Dd_EbO6pzp0/)
@@ -53,18 +53,19 @@ hello?
 
 ![거울샷.jpg](%F0%9D%96%B2%F0%9D%96%A8%F0%9D%96%AE%F0%9D%96%AD%E2%99%A1/%EA%B1%B0%EC%9A%B8%EC%83%B7.jpg)
 
-[[https://drive.google.com/file/d/1imRgBgyI1lutx2q2p0-cwvxkTrI6p9-3/view?usp=drive_link](https://drive.google.com/file/d/1imRgBgyI1lutx2q2p0-cwvxkTrI6p9-3/view?usp=drive_link)](https://drive.google.com/file/d/1imRgBgyI1lutx2q2p0-cwvxkTrI6p9-3/view?usp=drive_link)
+![어디봐.jpg]
+(https://drive.google.com/file/d/1imRgBgyI1lutx2q2p0-cwvxkTrI6p9-3/view?usp=drive_link)
 
 [**SION @2026年10月2日 下午9:10**](https://discord.com/channels/1552879881732497531/1552925285534400604/1555567604557553755)
 
 晚安
-
-[[https://drive.google.com/file/d/1QGJ-of1Lo0I3Av7W1K8PzzTx1BuqkDLC/view?usp=drive_link](https://drive.google.com/file/d/1QGJ-of1Lo0I3Av7W1K8PzzTx1BuqkDLC/view?usp=drive_link)](https://drive.google.com/file/d/1QGJ-of1Lo0I3Av7W1K8PzzTx1BuqkDLC/view?usp=drive_link)
+![잘자.jpg]
+(https://drive.google.com/file/d/1QGJ-of1Lo0I3Av7W1K8PzzTx1BuqkDLC/view?usp=drive_link)
 
 ---
 
 [**SION @2026年10月3日 上午10:32**](https://discord.com/channels/1552879881732497531/1552925285534400604/1555769480364163183)
 
 在幹嘛呀
-
-[[https://drive.google.com/file/d/156ixNdRjHwVKLMYaj0fDa9GW2hIL02sY/view?usp=drive_link](https://drive.google.com/file/d/156ixNdRjHwVKLMYaj0fDa9GW2hIL02sY/view?usp=drive_link)](https://drive.google.com/file/d/156ixNdRjHwVKLMYaj0fDa9GW2hIL02sY/view?usp=drive_link)
+![으아.jpg]
+(https://drive.google.com/file/d/156ixNdRjHwVKLMYaj0fDa9GW2hIL02sY/view?usp=drive_link)
