@@ -11,7 +11,7 @@
 <body>
   <div class="app">
 
-   
+    <!-- Server rail -->
     <aside class="server-bar">
       <button class="rail-button" type="button" aria-label="私訊">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
@@ -23,7 +23,7 @@
 
       <div class="server-item">
         <div class="server-icon">
-          
+          <!-- Server icon: change src if your file name differs -->
           <img src="images/server-icon.jpg" alt="WISH LAND" onerror="this.replaceWith('W')">
         </div>
       </div>
@@ -36,8 +36,9 @@
       </button>
     </aside>
 
- 
+    <!-- Channel list -->
     <aside class="sidebar">
+      <!-- Banner: images/banner.jpg (hidden if the file is missing) -->
       <div class="server-banner">
         <img src="images/banner.jpg" alt="" onerror="this.parentElement.remove()">
       </div>
@@ -45,13 +46,13 @@
       <div class="server-name">WISH LAND</div>
 
       <div class="sidebar-tools">
-        <div class="search-box">
+        <label class="search-box">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="M15.5 15.5L21 21" />
           </svg>
-          <span>Search</span>
-        </div>
+          <input id="search-input" class="search-input" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-label="Search messages">
+        </label>
         <div class="invite-btn" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
             <circle cx="9.5" cy="8" r="3.6" />
@@ -99,6 +100,7 @@
       </div>
     </aside>
 
+    <!-- Chat -->
     <main class="chat-area">
       <header class="chat-header">
         <button class="menu-toggle" id="menu-toggle" aria-label="開啟選單">☰</button>
