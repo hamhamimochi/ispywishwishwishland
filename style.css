@@ -429,16 +429,6 @@ body {
   background: var(--bg-message-hover);
 }
 
-.message.has-reply {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  background: var(--bg-replied);
-  box-shadow: inset 4px 0 0 var(--replied-bar);
-}
-
-.message.has-reply:hover {
-  background: var(--bg-replied-hover);
-}
 
 .message.flash {
   animation: flash 1.6s ease;
