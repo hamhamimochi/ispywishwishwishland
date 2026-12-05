@@ -5,7 +5,6 @@
   --bg-main: #ffffff;
   --bg-sidebar: #f2f3f5;
   --bg-server-bar: #e3e5e8;
-  --bg-rail-button: #ffffff;
   --bg-input: #e3e5e8;
   --bg-message-hover: #f7f8f9;
   --bg-channel-hover: #e8e9eb;
@@ -25,6 +24,10 @@
   --reply-line: #c4c9ce;
   --scrollbar: #c4c9ce;
   --flash: rgba(240, 178, 50, 0.22);
+  --bg-replied: #fbf3e2;
+  --bg-replied-hover: #f8ecd3;
+  --replied-bar: #f0b232;
+  --reply-name: #c49a2c;
 
   --mention-bg: rgba(88, 101, 242, 0.15);
   --mention-text: #3c45a5;
@@ -41,7 +44,6 @@
     --bg-main: #1e1e22;
     --bg-sidebar: #1a1a1e;
     --bg-server-bar: #121214;
-    --bg-rail-button: #232327;
     --bg-input: #26262b;
     --bg-message-hover: #26262a;
     --bg-channel-hover: #25252a;
@@ -60,6 +62,9 @@
     --quote-bar: #4e5058;
     --reply-line: #4e5058;
     --scrollbar: #2f2f35;
+    --bg-replied: rgba(240, 178, 50, 0.08);
+    --bg-replied-hover: rgba(240, 178, 50, 0.12);
+    --reply-name: #f0b232;
 
     --mention-bg: rgba(88, 101, 242, 0.3);
     --mention-text: #c9cdfb;
@@ -80,7 +85,7 @@ body {
 }
 
 body {
-  font-family: "gg sans", "Noto Sans", "Noto Sans TC", "Noto Sans KR", "Segoe UI",
+  font-family: "Noto Sans", "Noto Sans TC", "Noto Sans KR", "Segoe UI",
     "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
   background: var(--bg-main);
   color: var(--text-normal);
@@ -104,33 +109,6 @@ body {
   gap: 8px;
   padding: 12px 0;
   background: var(--bg-server-bar);
-}
-
-.rail-button {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 16px;
-  background: var(--bg-rail-button);
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.rail-button.add .plus-mark {
-  stroke: var(--bg-rail-button);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-.rail-divider {
-  width: 32px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--border);
 }
 
 .server-item {
@@ -218,21 +196,17 @@ body {
   padding: 0 16px 14px;
 }
 
-.search-box,
-.invite-btn {
+.search-box {
+  flex: 1;
   height: 40px;
+  gap: 8px;
+  padding: 0 12px;
   border-radius: 12px;
   background: var(--bg-input);
   color: var(--text-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.search-box {
-  flex: 1;
-  gap: 8px;
-  padding: 0 12px;
   cursor: text;
 }
 
@@ -317,11 +291,6 @@ body {
 .nav-btn:disabled {
   opacity: 0.35;
   cursor: default;
-}
-
-.invite-btn {
-  width: 44px;
-  flex-shrink: 0;
 }
 
 .sidebar-divider {
@@ -460,6 +429,17 @@ body {
   background: var(--bg-message-hover);
 }
 
+.message.has-reply {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg-replied);
+  box-shadow: inset 4px 0 0 var(--replied-bar);
+}
+
+.message.has-reply:hover {
+  background: var(--bg-replied-hover);
+}
+
 .message.flash {
   animation: flash 1.6s ease;
 }
@@ -564,7 +544,7 @@ body {
 .reply-name {
   flex-shrink: 0;
   font-weight: 500;
-  color: var(--text-username);
+  color: var(--reply-name);
 }
 
 .reply-text {
