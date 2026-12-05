@@ -2,7 +2,8 @@
 
 const CHANNELS = [
   { match: "사용설명서", file: "./chat/WISH LAND 使用說明書.md" },
-  { match: "다들뭐해", file: "./chat/다들뭐해.md" }
+  { match: "다들뭐해", file: "./chat/다들뭐해.md" },
+  { match: "SION", file: "./chat/SION.md" }
 ];
 
 const AVATAR_IMAGES = {
@@ -16,7 +17,8 @@ const AVATAR_IMAGES = {
 };
 
 function resolveMediaPath(fileName) {
-  return /^https?:\/\//.test(fileName) ? fileName : `./images/${fileName}`;
+  if (/^https?:\/\//.test(fileName)) return fileName;
+  return `./images/${fileName.split("/").pop()}`;
 }
 
 /* ---------- Parsing ---------- */
@@ -28,7 +30,7 @@ const REPLY_REGEX =
   /^\s*↪[ \t]*(.+?)[ \t]+(20\d{2}[\/年]\d{1,2}[\/月]\d{1,2}日?[\/\s,]*(?:上午|下午)?\s*\d{1,2}:\d{2}(?:[ \t]*(?:AM|PM))?)[ \t]*/i;
 
 const TOKEN_REGEX =
-  /!\[([^\]]*)\]\(([^)\n]+)\)|\[([\s\S]*?)\]\((https?:\/\/[^)\s]+)\)|^(>[^\n]*(?:\n>[^\n]*)*)/gm;
+  /!\[([^\]]*)\]\(([^)\n]+)\)|\[(?!!)([^\]\n]*)\]\(((?!https?:)[^)\s]+\.(?:mov|mp4|webm|m4v|gif|jpe?g|png|webp))\)|\[([\s\S]*?)\]\((https?:\/\/[^)\s]+)\)|^(>[^\n]*(?:\n>[^\n]*)*)/gm;
 
 const NOTE_REGEX = /^（[\s\S]*?）[ \t]*$/gm;
 
@@ -42,7 +44,7 @@ function normalizeContent(content) {
   return content
     .replace(/!\\\[/g, "![")
     .replace(
-      /\\\[\[([^\]]+)\]\([^)]*\)\]\(([^)]*)\)/g,
+      /\\?\[\[([^\]]+)\]\([^)]*\)\]\(([^)]*)\)/g,
       (_, text, url) => `[${unescapeMd(text)}](${unescapeMd(url)})`
     )
     .replace(/^\s*\\?-{3,}\s*$/gm, "");
@@ -177,7 +179,7 @@ function appendWithMentions(parent, text) {
   for (const match of text.matchAll(PLAIN_MENTION_REGEX)) {
     const before = text[match.index - 1];
     if (before && /[\p{L}\p{N}]/u.test(before)) continue;
-    if (!findChannel(match[0])) continue;
+    if (!findChannel(match[0]) && !/^@(everyone|here)$/i.test(match[0])) continue;
 
     if (match.index > last) parent.append(document.createTextNode(text.slice(last, match.index)));
     parent.append(createMention(match[0]));
@@ -185,6 +187,20 @@ function appendWithMentions(parent, text) {
   }
 
   if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+}
+
+function appendInline(parent, text) {
+  let last = 0;
+
+  for (const bold of text.matchAll(/\*\*([^*\n]+)\*\*/g)) {
+    appendWithMentions(parent, text.slice(last, bold.index));
+    const strong = document.createElement("strong");
+    appendWithMentions(strong, bold[1]);
+    parent.append(strong);
+    last = bold.index + bold[0].length;
+  }
+
+  appendWithMentions(parent, text.slice(last));
 }
 
 function createMentionFragment(linkText) {
@@ -290,7 +306,7 @@ function renderContent(rawContent, messageContent) {
   function addPlain(text) {
     if (!paragraph) text = text.replace(/^\s+/, "");
     if (!text) return;
-    appendWithMentions(ensureParagraph(), text);
+    appendInline(ensureParagraph(), text);
   }
 
   function addText(text) {
@@ -336,12 +352,14 @@ function renderContent(rawContent, messageContent) {
 
     if (match[1] !== undefined) {
       addBlock(createMedia(match[1], match[2].trim()));
-    } else if (match[4] !== undefined) {
-      const { node, block } = createLink(match[3], match[4]);
+    } else if (match[3] !== undefined) {
+      addBlock(createMedia(match[3], match[4].trim()));
+    } else if (match[6] !== undefined) {
+      const { node, block } = createLink(match[5], match[6]);
       if (block) addBlock(node);
       else ensureParagraph().append(node);
     } else {
-      const quote = createQuote(match[5]);
+      const quote = createQuote(match[7]);
       if (quote) addBlock(quote);
     }
 
@@ -361,7 +379,9 @@ function previewText(content) {
       .map((line) => line.trim())
       .find(Boolean) || "";
 
-  if (!firstLine || firstLine.startsWith("![")) return "點擊查看附件";
+  if (!firstLine || firstLine.startsWith("![") || /^\[[^\]]*\]\((?!https?:)[^)]*\)$/.test(firstLine)) {
+    return "點擊查看附件";
+  }
 
   return (
     unescapeMd(firstLine.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "")) ||
