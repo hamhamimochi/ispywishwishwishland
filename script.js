@@ -169,6 +169,24 @@ function createMention(text) {
   return mention;
 }
 
+const PLAIN_MENTION_REGEX = /[@#][\p{L}\p{N}_]+/gu;
+
+function appendWithMentions(parent, text) {
+  let last = 0;
+
+  for (const match of text.matchAll(PLAIN_MENTION_REGEX)) {
+    const before = text[match.index - 1];
+    if (before && /[\p{L}\p{N}]/u.test(before)) continue;
+    if (!findChannel(match[0])) continue;
+
+    if (match.index > last) parent.append(document.createTextNode(text.slice(last, match.index)));
+    parent.append(createMention(match[0]));
+    last = match.index + match[0].length;
+  }
+
+  if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+}
+
 function createMentionFragment(linkText) {
   const text = unescapeMd(linkText).trim();
   const fragment = document.createDocumentFragment();
@@ -176,7 +194,10 @@ function createMentionFragment(linkText) {
   if (text.startsWith("**#") || text.startsWith("**@")) {
     const chips = [...text.matchAll(/\*\*([^*]+)\*\*/g)];
     if (chips.length) {
-      chips.forEach((chip) => fragment.append(createMention(chip[1].trim())));
+      chips.forEach((chip, i) => {
+        if (i) fragment.append(document.createTextNode("  "));
+        fragment.append(createMention(chip[1].trim()));
+      });
       return fragment;
     }
   }
@@ -269,7 +290,7 @@ function renderContent(rawContent, messageContent) {
   function addPlain(text) {
     if (!paragraph) text = text.replace(/^\s+/, "");
     if (!text) return;
-    ensureParagraph().append(document.createTextNode(text));
+    appendWithMentions(ensureParagraph(), text);
   }
 
   function addText(text) {
