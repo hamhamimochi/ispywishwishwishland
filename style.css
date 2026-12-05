@@ -267,8 +267,56 @@ body {
   width: auto;
 }
 
-.message.filtered-out {
+.search-hit {
+  border-radius: 2px;
+  background: rgba(250, 204, 21, 0.45);
+  color: inherit;
+}
+
+.search-hit.current {
+  background: rgba(249, 115, 22, 0.65);
+}
+
+.search-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search-nav[hidden] {
   display: none;
+}
+
+.search-count {
+  min-width: 3em;
+  margin-right: 4px;
+  text-align: right;
+}
+
+.nav-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--bg-channel-hover);
+  color: var(--text-strong);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .invite-btn {
