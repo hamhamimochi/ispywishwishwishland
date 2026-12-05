@@ -1,3 +1,5 @@
+/* ---------- Settings ---------- */
+
 const CHANNELS = [
   { match: "사용설명서", file: "./chat/WISH LAND 使用說明書.md" },
   { match: "다들뭐해", file: "./chat/다들뭐해.md" }
@@ -13,17 +15,16 @@ const AVATAR_IMAGES = {
   SAKUYA: "sakuya-lover-boy.JPG"
 };
 
-
 function resolveMediaPath(fileName) {
   return /^https?:\/\//.test(fileName) ? fileName : `./images/${fileName}`;
 }
 
+/* ---------- Parsing ---------- */
+
 const HEADER_REGEX =
   /^\s*\[?\*\*([^*\n]+?)\s+@?(20\d{2}(?:\/|年)\d{1,2}(?:\/|月)\d{1,2}[^*\n]*)\*\*\]?(?:\([^)\n]*\))?\s*$/gm;
 
-
 const REPLY_REGEX = /^\s*↪[ \t]*(.+?)[ \t]+(20\d{2}(?:\/|年)[^\n]*)(?:\n|$)/;
-
 
 const TOKEN_REGEX =
   /!\[([^\]]*)\]\(([^)\n]+)\)|\[([\s\S]*?)\]\((https?:\/\/[^)\s]+)\)|^(>[^\n]*(?:\n>[^\n]*)*)/gm;
@@ -32,15 +33,12 @@ const NOTE_REGEX = /^（[\s\S]*?）[ \t]*$/gm;
 
 const DRIVE_FILE_REGEX = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/;
 
-
 function unescapeMd(text) {
   return text.replace(/\\([\\`*_{}\[\]()#+\-.!|~>])/g, "$1");
 }
 
-
 function normalizeContent(content) {
   return content
-    // \![ → ![
     .replace(/!\\\[/g, "![")
     .replace(
       /\\\[\[([^\]]+)\]\([^)]*\)\]\(([^)]*)\)/g,
@@ -62,16 +60,18 @@ function formatTimestamp(raw) {
   let period = (zhPeriod || enPeriod || "").toUpperCase();
   if (period === "上午") period = "AM";
   else if (period === "下午") period = "PM";
-  else if (!period) period = hour >= 12 ? "PM" : "AM"; 
+  else if (!period) period = hour >= 12 ? "PM" : "AM";
 
   return `${year}/${Number(month)}/${Number(day)}, ${hour % 12 || 12}:${minute} ${period}`;
 }
 
+/* ---------- Channel matching ---------- */
+
 function toKey(text) {
   return text
     .normalize("NFD")
-    .replace(/\p{M}/gu, "") 
-    .replace(/[^\p{L}\p{N}]/gu, "") 
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]/gu, "")
     .toLowerCase()
     .normalize("NFC");
 }
@@ -83,6 +83,8 @@ function findChannel(text) {
     (channel) => toKey(channel.textContent) === key
   );
 }
+
+/* ---------- DOM helpers ---------- */
 
 function createAvatar(username, className = "avatar") {
   const avatar = document.createElement("div");
@@ -146,7 +148,6 @@ function createMention(text) {
   mention.className = "mention";
   mention.textContent = text;
 
-  
   if (findChannel(text)) {
     mention.classList.add("is-link");
     mention.setAttribute("role", "link");
@@ -167,7 +168,6 @@ function createMention(text) {
   return mention;
 }
 
-
 function createMentionFragment(linkText) {
   const text = unescapeMd(linkText).trim();
   const fragment = document.createDocumentFragment();
@@ -180,7 +180,6 @@ function createMentionFragment(linkText) {
     }
   }
 
-
   const match = text.match(/^([@#]\S*)([\s\S]*)$/);
   if (!match) return null;
 
@@ -188,7 +187,6 @@ function createMentionFragment(linkText) {
   if (match[2]) fragment.append(document.createTextNode(match[2]));
   return fragment;
 }
-
 
 function createLink(linkText, linkUrl) {
   const imageMatch = linkText.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
@@ -207,7 +205,6 @@ function createLink(linkText, linkUrl) {
     return { node: link, block: true };
   }
 
- 
   if (linkUrl.includes("drive.google.com/file/d/1LgVqW2z1ur3rzaysvCNsV3KIzHIhDsy0")) {
     const image = document.createElement("img");
     image.className = "message-image";
@@ -216,7 +213,6 @@ function createLink(linkText, linkUrl) {
     return { node: image, block: true };
   }
 
-  
   const drive = linkUrl.match(DRIVE_FILE_REGEX);
   if (drive) {
     const frame = document.createElement("iframe");
@@ -229,10 +225,8 @@ function createLink(linkText, linkUrl) {
     return { node: frame, block: true };
   }
 
-  
   const mention = createMentionFragment(linkText);
   if (mention) return { node: mention, block: false };
-
 
   const link = document.createElement("a");
   link.href = linkUrl;
@@ -241,7 +235,6 @@ function createLink(linkText, linkUrl) {
   link.rel = "noopener noreferrer";
   return { node: link, block: false };
 }
-
 
 function createQuote(raw) {
   const lines = raw
@@ -257,6 +250,7 @@ function createQuote(raw) {
   return quote;
 }
 
+/* ---------- Content rendering ---------- */
 
 function renderContent(rawContent, messageContent) {
   const content = normalizeContent(rawContent);
@@ -266,7 +260,7 @@ function renderContent(rawContent, messageContent) {
     if (!paragraph) {
       paragraph = document.createElement("div");
       paragraph.className = "message-text";
-      paragraph.style.whiteSpace = "pre-wrap"; 
+      paragraph.style.whiteSpace = "pre-wrap";
     }
     return paragraph;
   }
@@ -336,6 +330,8 @@ function renderContent(rawContent, messageContent) {
   closeParagraph();
 }
 
+/* ---------- Replies ---------- */
+
 function previewText(content) {
   const firstLine =
     normalizeContent(content)
@@ -368,6 +364,7 @@ function createReply(replyTo, original, onJump) {
   return reply;
 }
 
+/* ---------- Messages ---------- */
 
 function parseMessages(markdown) {
   const headers = [...markdown.matchAll(HEADER_REGEX)];
@@ -427,7 +424,7 @@ function renderMessages(markdown, container) {
           if (!target) return;
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           target.classList.remove("flash");
-          void target.offsetWidth; 
+          void target.offsetWidth;
           target.classList.add("flash");
         })
       );
@@ -437,11 +434,17 @@ function renderMessages(markdown, container) {
     renderContent(msg.content, messageContent);
 
     message.append(createAvatar(msg.username), messageContent);
+    message.dataset.search = normalizeForSearch(
+      [...message.querySelectorAll(".username, .message-text, .message-quote")]
+        .map((el) => el.textContent)
+        .join(" ")
+    );
     container.append(message);
     elements.push(message);
   });
 }
 
+/* ---------- Channels ---------- */
 
 const app = document.querySelector(".app");
 const messagesContainer = document.getElementById("markdown-messages");
@@ -466,12 +469,46 @@ function showNotice(text) {
   messagesContainer.append(notice);
 }
 
+const searchInput = document.getElementById("search-input");
+const searchBox = searchInput.closest(".search-box");
+
+function normalizeForSearch(text) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").toLowerCase();
+}
+
+function applySearch() {
+  const query = normalizeForSearch(searchInput.value.trim());
+  searchBox.classList.toggle("has-value", searchInput.value !== "");
+
+  const messages = messagesContainer.querySelectorAll(".message");
+  let visible = 0;
+
+  messages.forEach((message) => {
+    const match = !query || message.dataset.search.includes(query);
+    message.classList.toggle("filtered-out", !match);
+    if (match) visible += 1;
+  });
+
+  messagesContainer.querySelector(".search-empty")?.remove();
+  if (query && messages.length && !visible) {
+    const notice = document.createElement("div");
+    notice.className = "empty-notice search-empty";
+    notice.textContent = "找不到符合的訊息";
+    messagesContainer.append(notice);
+  }
+}
+
+function resetSearch() {
+  searchInput.value = "";
+  searchBox.classList.remove("has-value");
+}
+
 async function loadChannel(channel) {
   const token = ++loadToken;
   const name = channel.textContent.replace(/\s+/g, " ").trim();
   setHeaderTitle(name);
+  resetSearch();
 
-  
   const config = CHANNELS.find((item) =>
     name.normalize("NFC").includes(item.match.normalize("NFC"))
   );
@@ -489,7 +526,7 @@ async function loadChannel(channel) {
     if (token !== loadToken) return;
 
     renderMessages(markdown, messagesContainer);
-    chatMessages.scrollTop = 0; 
+    chatMessages.scrollTop = 0;
     window.scrollTo(0, 0);
   } catch (error) {
     console.error(error);
@@ -498,6 +535,8 @@ async function loadChannel(channel) {
     }
   }
 }
+
+/* ---------- Sidebar ---------- */
 
 document.getElementById("menu-toggle").addEventListener("click", () => {
   app.classList.toggle("menu-open");
@@ -517,6 +556,20 @@ document.querySelectorAll(".sidebar .channel").forEach((channel) => {
     app.classList.remove("menu-open");
     loadChannel(channel);
   });
+});
+
+searchInput.addEventListener("input", applySearch);
+
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    resetSearch();
+    applySearch();
+  }
+  if (event.key === "Enter") {
+    searchInput.blur();
+    app.classList.remove("menu-open");
+    window.scrollTo(0, 0);
+  }
 });
 
 document.querySelectorAll(".channel-group .category").forEach((category) => {
