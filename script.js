@@ -5,7 +5,7 @@
 // 頻道名稱裡包含 match 的字，就會讀取對應的 md 檔
 const CHANNELS = [
   { match: "사용설명서", file: "./chat/WISH LAND 使用說明書.md" },
-  { match: "다들뭐해", file: "./chat/다들뭐해 3e6ae0090c798034ba3fc6e0aa09aabb.md" }
+  { match: "다들뭐해", file: "./chat/다들뭐해.md" }
 ];
 
 // 發話者名稱（大寫）對應的頭像，放在 avatars/ 資料夾
