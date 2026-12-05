@@ -3,7 +3,7 @@
 const CHANNELS = [
   { match: "사용설명서", file: "./chat/WISH LAND 使用說明書.md" },
   { match: "다들뭐해", file: "./chat/다들뭐해.md" },
-  { match: "SION", file: "./chat/SION.md" }
+  { match: "SION", file: "./chat:SION.md" }
 ];
 
 const AVATAR_IMAGES = {
