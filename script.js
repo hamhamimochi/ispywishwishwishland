@@ -1,9 +1,11 @@
-
+/* =====================================================
+   設定區：之後要新增頻道、成員，只要改這裡
+   ===================================================== */
 
 // 頻道名稱裡包含 match 的字，就會讀取對應的 md 檔
 const CHANNELS = [
   { match: "사용설명서", file: "./chat/WISH LAND 使用說明書.md" },
-  { match: "다들뭐해", file: "./chat/다들뭐해.md" }
+  { match: "다들뭐해", file: "./chat/다들뭐해 3e6ae0090c798034ba3fc6e0aa09aabb.md" }
 ];
 
 // 發話者名稱（大寫）對應的頭像，放在 avatars/ 資料夾
@@ -15,6 +17,19 @@ const AVATAR_IMAGES = {
   JAEHEE: "jaehee-lover-boy.JPG",
   RYO: "ryo-lover-boy.JPG",
   SAKUYA: "sakuya-lover-boy.JPG"
+};
+
+// Google Drive 檔案 id → 放在 images/ 裡的檔名
+// 把 Drive 上的檔案下載下來放進 images/，再把檔名填在右邊（留空的就會用 Drive 嵌入播放器）
+// id 就是網址 drive.google.com/file/d/【這一段】/view 中間的那串
+const DRIVE_LOCAL_FILES = {
+  "1LgVqW2z1ur3rzaysvCNsV3KIzHIhDsy0": "이게뭔데.gif",
+  "1xg9oo7GQwhZSlXdfy-caNTi7lhtoZh9S": "", // 公告 10/2 第 1 個
+  "18Ti4Ss6Ae1o2SmOleUxBq4dRHsIVgXSb": "", // 第 2 個
+  "1P86vhxSV9g_xG9mqSYhWPf8-MKOQHPNr": "", // 第 3 個
+  "1QtcKnI5dBmwIKCtyLoDOYqD4EOnl9zZ0": "", // 第 4 個
+  "1YCLtV46SqDIysI_4z9a_CCSBwpIyEH7L": "", // 第 5 個
+  "1RiXqubve3-hFwaKQRqaYlY9qE5Vcc809": ""  // 第 6 個
 };
 
 // 聊天圖片／影片都放在 images/，md 裡只寫檔名就好；http 開頭的網址則維持原樣
@@ -213,18 +228,15 @@ function createLink(linkText, linkUrl) {
     return { node: link, block: true };
   }
 
-  // 特定 Google Drive 連結 → 改用本機 gif
-  if (linkUrl.includes("drive.google.com/file/d/1LgVqW2z1ur3rzaysvCNsV3KIzHIhDsy0")) {
-    const image = document.createElement("img");
-    image.className = "message-image";
-    image.src = "./images/이게뭔데.gif";
-    image.alt = "이게뭔데.gif";
-    return { node: image, block: true };
-  }
-
-  // Google Drive 影片 → 直接嵌在頁面裡播放（檔案要設成「知道連結的人都能檢視」）
   const drive = linkUrl.match(DRIVE_FILE_REGEX);
   if (drive) {
+    // 有放在 images/ 的本機檔案 → 直接顯示（gif 當圖片，mp4/mov/webm 當影片）
+    const localFile = DRIVE_LOCAL_FILES[drive[1]];
+    if (localFile) {
+      return { node: createMedia(localFile, localFile), block: true };
+    }
+
+    // 沒有本機檔案 → 退回 Drive 嵌入播放器（只會顯示縮圖，要點進去才播放）
     const frame = document.createElement("iframe");
     frame.className = "message-embed";
     frame.src = `https://drive.google.com/file/d/${drive[1]}/preview`;
@@ -435,7 +447,8 @@ async function loadChannel(channel) {
     if (token !== loadToken) return;
 
     renderMessages(markdown, messagesContainer);
-    chatMessages.scrollTop = 0;
+    chatMessages.scrollTop = 0; // 電腦版：聊天區自己捲
+    window.scrollTo(0, 0); // 手機版：整個網頁捲
   } catch (error) {
     console.error(error);
     if (token === loadToken) {
