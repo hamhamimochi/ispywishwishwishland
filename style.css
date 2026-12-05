@@ -1,4 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+
+/* ---------- Colors ---------- */
 :root {
   --bg-main: #ffffff;
   --bg-sidebar: #f2f3f5;
@@ -87,12 +89,12 @@ body {
 .app {
   display: flex;
   height: 100vh;
-  height: 100dvh; 
+  height: 100dvh;
   width: 100%;
   overflow: hidden;
 }
 
-
+/* ---------- Server rail ---------- */
 .server-bar {
   width: 72px;
   flex-shrink: 0;
@@ -168,6 +170,7 @@ body {
   object-fit: cover;
 }
 
+/* ---------- Channel list ---------- */
 .sidebar {
   width: 240px;
   flex-shrink: 0;
@@ -229,8 +232,43 @@ body {
 .search-box {
   flex: 1;
   gap: 8px;
-  font-size: 15px;
+  padding: 0 12px;
+  cursor: text;
+}
+
+.search-input {
+  width: 5em;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
   font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-strong);
+  opacity: 1;
+}
+
+.search-box:focus-within,
+.search-box.has-value {
+  justify-content: flex-start;
+}
+
+.search-box:focus-within .search-input,
+.search-box.has-value .search-input {
+  flex: 1;
+  width: auto;
+}
+
+.message.filtered-out {
+  display: none;
 }
 
 .invite-btn {
@@ -263,7 +301,6 @@ body {
 .category:hover {
   color: var(--text-strong);
 }
-
 
 .category-arrow {
   font-size: 0;
@@ -300,7 +337,7 @@ body {
   line-height: 24px;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis; 
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
@@ -324,6 +361,7 @@ body {
   color: var(--text-strong);
 }
 
+/* ---------- Chat area ---------- */
 .chat-area {
   flex: 1;
   min-width: 0;
@@ -446,7 +484,7 @@ body {
 }
 
 .message.has-reply .avatar {
-  margin-top: 24px; 
+  margin-top: 24px;
 }
 
 .reply {
@@ -493,7 +531,6 @@ body {
   color: var(--text-normal);
 }
 
-
 .message-text {
   color: var(--text-normal);
   font-size: 16px;
@@ -532,7 +569,6 @@ body {
   background: var(--mention-hover-bg);
   color: var(--mention-hover-text);
 }
-
 
 .note {
   padding: 2px 4px;
@@ -603,13 +639,13 @@ body {
   display: none;
 }
 
-
+/* ---------- Mobile ---------- */
 @media (max-width: 600px) {
- 
+
   html,
   body {
     height: auto;
-    overflow-x: clip; 
+    overflow-x: clip;
   }
 
   .app {
@@ -661,7 +697,6 @@ body {
     font-size: 20px;
   }
 
-  
   .server-bar,
   .sidebar {
     display: none;
