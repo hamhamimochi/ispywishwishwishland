@@ -434,11 +434,6 @@ function renderMessages(markdown, container) {
     renderContent(msg.content, messageContent);
 
     message.append(createAvatar(msg.username), messageContent);
-    message.dataset.search = normalizeForSearch(
-      [...message.querySelectorAll(".username, .message-text, .message-quote")]
-        .map((el) => el.textContent)
-        .join(" ")
-    );
     container.append(message);
     elements.push(message);
   });
@@ -471,36 +466,137 @@ function showNotice(text) {
 
 const searchInput = document.getElementById("search-input");
 const searchBox = searchInput.closest(".search-box");
+const searchState = { hits: [], index: -1 };
 
-function normalizeForSearch(text) {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").toLowerCase();
+function makeButton(label, text, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "nav-btn";
+  button.setAttribute("aria-label", label);
+  button.textContent = text;
+  button.addEventListener("click", onClick);
+  return button;
 }
 
-function applySearch() {
-  const query = normalizeForSearch(searchInput.value.trim());
-  searchBox.classList.toggle("has-value", searchInput.value !== "");
+const searchCount = document.createElement("span");
+searchCount.className = "search-count";
 
-  const messages = messagesContainer.querySelectorAll(".message");
-  let visible = 0;
+const searchNav = document.createElement("div");
+searchNav.className = "search-nav";
+searchNav.hidden = true;
+searchNav.append(
+  searchCount,
+  makeButton("Previous match", "▲", () => showHit(searchState.index - 1)),
+  makeButton("Next match", "▼", () => showHit(searchState.index + 1)),
+  makeButton("Clear search", "✕", () => resetSearch())
+);
+chatHeader.append(searchNav);
 
-  messages.forEach((message) => {
-    const match = !query || message.dataset.search.includes(query);
-    message.classList.toggle("filtered-out", !match);
-    if (match) visible += 1;
+function normalizeWithMap(text) {
+  let norm = "";
+  const starts = [];
+  const ends = [];
+  let i = 0;
+
+  for (const char of text) {
+    const chunk = char.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").toLowerCase();
+    if (!chunk) {
+      if (ends.length) ends[ends.length - 1] = i + char.length;
+    } else {
+      for (let k = 0; k < chunk.length; k++) {
+        starts.push(i);
+        ends.push(i + char.length);
+      }
+      norm += chunk;
+    }
+    i += char.length;
+  }
+
+  return { norm, starts, ends };
+}
+
+function highlightMatches(query) {
+  const hits = [];
+  const roots = messagesContainer.querySelectorAll(".username, .message-text, .message-quote");
+
+  roots.forEach((root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach((node) => {
+      const { norm, starts, ends } = normalizeWithMap(node.data);
+      const ranges = [];
+      let from = 0;
+      let at;
+
+      while ((at = norm.indexOf(query, from)) !== -1) {
+        ranges.push([starts[at], ends[at + query.length - 1]]);
+        from = at + query.length;
+      }
+
+      const marks = [];
+      for (let r = ranges.length - 1; r >= 0; r--) {
+        const range = document.createRange();
+        range.setStart(node, ranges[r][0]);
+        range.setEnd(node, ranges[r][1]);
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        range.surroundContents(mark);
+        marks.unshift(mark);
+      }
+      hits.push(...marks);
+    });
   });
 
-  messagesContainer.querySelector(".search-empty")?.remove();
-  if (query && messages.length && !visible) {
-    const notice = document.createElement("div");
-    notice.className = "empty-notice search-empty";
-    notice.textContent = "找不到符合的訊息";
-    messagesContainer.append(notice);
-  }
+  return hits;
+}
+
+function clearHighlights() {
+  messagesContainer.querySelectorAll("mark.search-hit").forEach((mark) => {
+    const parent = mark.parentNode;
+    mark.replaceWith(...mark.childNodes);
+    parent.normalize();
+  });
+  searchState.hits = [];
+  searchState.index = -1;
+}
+
+function updateSearchNav() {
+  const hasQuery = searchInput.value.trim() !== "";
+  const { hits, index } = searchState;
+
+  searchNav.hidden = !hasQuery;
+  searchCount.textContent = hits.length ? `${index + 1}/${hits.length}` : "0/0";
+  searchNav.querySelectorAll(".nav-btn").forEach((button, i) => {
+    button.disabled = i < 2 && !hits.length;
+  });
+}
+
+function showHit(index) {
+  const { hits } = searchState;
+  if (!hits.length) return;
+
+  searchState.index = (index + hits.length) % hits.length;
+  hits.forEach((mark, i) => mark.classList.toggle("current", i === searchState.index));
+  hits[searchState.index].scrollIntoView({ behavior: "smooth", block: "center" });
+  updateSearchNav();
+}
+
+function runSearch() {
+  clearHighlights();
+  searchBox.classList.toggle("has-value", searchInput.value !== "");
+
+  const query = normalizeWithMap(searchInput.value.trim()).norm;
+  if (query) searchState.hits = highlightMatches(query);
+
+  if (searchState.hits.length) showHit(0);
+  else updateSearchNav();
 }
 
 function resetSearch() {
   searchInput.value = "";
-  searchBox.classList.remove("has-value");
+  runSearch();
 }
 
 async function loadChannel(channel) {
@@ -558,17 +654,19 @@ document.querySelectorAll(".sidebar .channel").forEach((channel) => {
   });
 });
 
-searchInput.addEventListener("input", applySearch);
+searchInput.addEventListener("input", runSearch);
 
 searchInput.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    resetSearch();
-    applySearch();
-  }
+  if (event.key === "Escape") resetSearch();
+
   if (event.key === "Enter") {
-    searchInput.blur();
-    app.classList.remove("menu-open");
-    window.scrollTo(0, 0);
+    if (app.classList.contains("menu-open")) {
+      app.classList.remove("menu-open");
+      searchInput.blur();
+      showHit(searchState.index);
+    } else {
+      showHit(searchState.index + (event.shiftKey ? -1 : 1));
+    }
   }
 });
 
