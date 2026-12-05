@@ -1,3 +1,6 @@
+/* =====================================================
+   顏色設定（白色主題）。要換顏色只改這裡
+   ===================================================== */
 :root {
   --bg-main: #ffffff;
   --bg-sidebar: #f2f3f5;
@@ -447,8 +450,39 @@ body {
     display: none;
   }
 
+  /* 手機版：讓「整個網頁」自己捲動（而不是聊天區裡面捲動），
+     這樣點 iPhone 螢幕最上方的狀態列才能捲回頂端 */
+  html,
+  body {
+    height: auto;
+    overflow-x: clip; /* clip 不會產生內部捲動區，才不會影響整頁捲動 */
+  }
+
   .app {
     position: relative;
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .chat-area {
+    display: block;
+    overflow: visible;
+  }
+
+  .chat-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-main);
+  }
+
+  .chat-messages {
+    display: block;
+    overflow: visible;
+    min-height: 0;
   }
 
   .menu-toggle {
@@ -482,7 +516,7 @@ body {
 
   .sidebar.open {
     display: block;
-    position: absolute;
+    position: fixed;
     top: 0;
     bottom: 0;
     left: 0;
