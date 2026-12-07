@@ -15,7 +15,7 @@
 @everyone
 hello?
 
-[![헬로.jpg](헬로.jpg)]([https://drive.google.com/file/d/14v1neuJuQLIBOeWBIR1if3DqkIpGxRwY/view?usp=drive_link](https://drive.google.com/file/d/1vrBru1VD2JUydBGRoj3kjUyUpZo3FggZ/view?usp=drive_link))
+[![헬로.jpg](헬로.jpg)]([https://drive.google.com/file/d/14v1neuJuQLIBOeWBIR1if3DqkIpGxRwY/view?usp=drive_link(https://drive.google.com/file/d/1vrBru1VD2JUydBGRoj3kjUyUpZo3FggZ/view?usp=drive_link))
 
 ~♡
 [https://www.instagram.com/reel/Dd_EbO6pzp0/](https://www.instagram.com/reel/Dd_EbO6pzp0/)
