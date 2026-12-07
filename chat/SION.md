@@ -15,7 +15,7 @@
 @everyone
 hello?
 
-![헬로.gif](%F0%9D%96%B2%F0%9D%96%A8%F0%9D%96%AE%F0%9D%96%AD%E2%99%A1/%ED%97%AC%EB%A1%9C.gif)
+[![헬로.jpg](헬로.jpg)]([https://drive.google.com/file/d/14v1neuJuQLIBOeWBIR1if3DqkIpGxRwY/view?usp=drive_link](https://drive.google.com/file/d/1vrBru1VD2JUydBGRoj3kjUyUpZo3FggZ/view?usp=drive_link))
 
 ~♡
 [https://www.instagram.com/reel/Dd_EbO6pzp0/](https://www.instagram.com/reel/Dd_EbO6pzp0/)
@@ -25,7 +25,7 @@ hello?
 
 ![mood1.jpg](%F0%9D%96%B2%F0%9D%96%A8%F0%9D%96%AE%F0%9D%96%AD%E2%99%A1/mood1.jpg)
 
-[mood2.mov](%F0%9D%96%B2%F0%9D%96%A8%F0%9D%96%AE%F0%9D%96%AD%E2%99%A1/mood2.mov)
+[![mood2.jpg](mood2.jpg)]([[https://drive.google.com/file/d/14v1neuJuQLIBOeWBIR1if3DqkIpGxRwY/view?usp=drive_link](https://drive.google.com/file/d/1icvMszvXLmdoMe--iEMf5X7qtLzijCAC/view?usp=drive_link)]
 
 嘻嘻
 
