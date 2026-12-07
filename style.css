@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
 
 /* ---------- Colors ---------- */
 :root {
@@ -85,7 +85,7 @@ body {
 }
 
 body {
-  font-family: "Chiron GoRound TC", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
+  font-family: "Chiron Hei HK", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
     "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
   background: var(--bg-main);
   color: var(--text-normal);
