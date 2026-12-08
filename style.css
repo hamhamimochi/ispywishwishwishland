@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
 
 /* ---------- Colors ---------- */
 :root {
@@ -39,45 +39,10 @@
   color-scheme: light dark;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg-main: #202024;
-  --bg-sidebar: #1c1c20;
-  --bg-server-bar: #121214;
-  --bg-input: #26262b;
-  --bg-message-hover: #26262a;
-  --bg-channel-hover: #25252a;
-  --bg-channel-active: #2e2e33;
-  --bg-note: #2f2f35;
-  --bg-embed: #121214;
-
-  --text-normal: #dbdee1;
-  --text-strong: #f2f3f5;
-  --text-muted: #9a9ca6;
-  --text-timestamp: #9a9ca6;
-  --text-username: #677C89;
-  --text-link: #00a8fc;
-
-  --border: #2a2a2f;
-  --quote-bar: #4e5058;
-  --reply-line: #4e5058;
-  --scrollbar: #2f2f35;
-  --bg-replied: rgba(240, 178, 50, 0.08);
-  --bg-replied-hover: rgba(240, 178, 50, 0.12);
-  --reply-name: #f0b232;
-
-  --mention-bg: rgba(88, 101, 242, 0.3);
-  --mention-text: #c9cdfb;
-}
-
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg-main: #202024;
-    --bg-sidebar: #1c1c20;
+  :root {
+    --bg-main: #1e1e22;
+    --bg-sidebar: #1a1a1e;
     --bg-server-bar: #121214;
     --bg-input: #26262b;
     --bg-message-hover: #26262a;
@@ -120,7 +85,7 @@ body {
 }
 
 body {
-  font-family: "Noto Sans", "Noto Sans TC", "Noto Sans KR", "Segoe UI",
+  font-family: "Chiron Hei HK", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
     "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
   background: var(--bg-main);
   color: var(--text-normal);
@@ -217,47 +182,12 @@ body {
 
 .server-name::after {
   content: "";
-  order: 1;
   width: 7px;
   height: 7px;
   margin-top: 2px;
   border-top: 2px solid var(--text-muted);
   border-right: 2px solid var(--text-muted);
   transform: rotate(45deg);
-}
-
-.server-actions {
-  order: 2;
-  display: flex;
-  gap: 6px;
-  margin-left: auto;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--bg-input);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.action-btn:hover {
-  background: var(--bg-channel-active);
-  color: var(--text-strong);
-}
-
-.action-btn svg {
-  width: 18px;
-  height: 18px;
 }
 
 .sidebar-tools {
@@ -499,16 +429,6 @@ body {
   background: var(--bg-message-hover);
 }
 
-.message.has-reply {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  background: var(--bg-replied);
-  box-shadow: inset 4px 0 0 var(--replied-bar);
-}
-
-.message.has-reply:hover {
-  background: var(--bg-replied-hover);
-}
 
 .message.flash {
   animation: flash 1.6s ease;
@@ -825,3 +745,4 @@ body {
     overflow-y: auto;
   }
 }
+
