@@ -6,6 +6,56 @@ const CHANNELS = [
   { match: "SION", file: "./chat/SION.md" }
 ];
 
+/* ---------- Text, language and theme ---------- */
+
+const LANGUAGES = ["zh", "ko"];
+
+const TEXT = {
+  attachment: "點擊查看附件",
+  originalMissing: "（找不到原訊息）",
+  image: "聊天圖片",
+  driveVideo: "Google Drive 影片",
+  empty: "這個房間還沒有內容",
+  loadFailed: (file) => `內容讀取失敗\n找不到檔案：${file}\n請確認檔名和資料夾位置`,
+};
+
+function readSetting(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    /* storage unavailable */
+  }
+}
+
+let currentLang = LANGUAGES.includes(readSetting("lang")) ? readSetting("lang") : "zh";
+
+const LANGUAGE_LABELS = { zh: "繁", ko: "한" };
+
+function t(key, ...args) {
+  const value = TEXT[key];
+  return typeof value === "function" ? value(...args) : value;
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}
+
+function currentTheme() {
+  return (
+    document.documentElement.dataset.theme ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
+}
+
+
 const AVATAR_IMAGES = {
   "WISH LAND": "wish-land.jpg",
   SION: "sion-lover-boy.JPG",
@@ -46,6 +96,11 @@ function normalizeContent(content) {
     .replace(
       /\\?\[\[([^\]]+)\]\([^)]*\)\]\(([^)]*)\)/g,
       (_, text, url) => `[${unescapeMd(text)}](${unescapeMd(url)})`
+    )
+    .replace(
+      /!?\[([^\]\n]*)\]\(([^)\n]*)\)\][ \t]*\r?\n?[ \t]*\(([^)\n]+)\)/g,
+      (_, text, inner, outer) =>
+        /^https?:/i.test(outer) ? `[![${text}](${inner})](${outer})` : `![${text}](${inner})`
     )
     .replace(/^\s*\\?-{3,}\s*$/gm, "");
 }
@@ -142,7 +197,7 @@ function createMedia(alt, fileName) {
   const image = document.createElement("img");
   image.className = "message-image";
   image.src = resolveMediaPath(fileName);
-  image.alt = alt || "聊天圖片";
+  image.alt = alt || t("image");
   return image;
 }
 
@@ -233,7 +288,7 @@ function createLink(linkText, linkUrl) {
     const image = document.createElement("img");
     image.className = "message-image";
     image.src = resolveMediaPath(unescapeMd(imageMatch[2].trim()));
-    image.alt = imageMatch[1] || "聊天圖片";
+    image.alt = imageMatch[1] || t("image");
 
     const link = document.createElement("a");
     link.href = linkUrl;
@@ -256,7 +311,7 @@ function createLink(linkText, linkUrl) {
     const frame = document.createElement("iframe");
     frame.className = "message-embed";
     frame.src = `https://drive.google.com/file/d/${drive[1]}/preview`;
-    frame.title = "Google Drive 影片";
+    frame.title = t("driveVideo");
     frame.allow = "autoplay; fullscreen";
     frame.allowFullscreen = true;
     frame.loading = "lazy";
@@ -380,12 +435,12 @@ function previewText(content) {
       .find(Boolean) || "";
 
   if (!firstLine || firstLine.startsWith("![") || /^\[[^\]]*\]\((?!https?:)[^)]*\)$/.test(firstLine)) {
-    return "點擊查看附件";
+    return t("attachment");
   }
 
   return (
     unescapeMd(firstLine.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "")) ||
-    "點擊查看附件"
+    t("attachment")
   );
 }
 
@@ -399,7 +454,7 @@ function createReply(replyTo, original, onJump) {
 
   const text = document.createElement("span");
   text.className = "reply-text";
-  text.textContent = original ? previewText(original.content) : "（找不到原訊息）";
+  text.textContent = original ? previewText(original.content) : t("originalMissing");
 
   reply.append(createAvatar(replyTo.name, "reply-avatar"), name, text);
   if (original) reply.addEventListener("click", onJump);
@@ -641,6 +696,19 @@ function resetSearch() {
   runSearch();
 }
 
+async function fetchChannelFile(file) {
+  if (currentLang !== "zh") {
+    const translated = file.replace("./chat/", `./chat/${currentLang}/`);
+    try {
+      const response = await fetch(translated);
+      if (response.ok) return response;
+    } catch (error) {
+      /* fall back to the default file */
+    }
+  }
+  return fetch(file);
+}
+
 async function loadChannel(channel) {
   const token = ++loadToken;
   const name = channel.textContent.replace(/\s+/g, " ").trim();
@@ -651,12 +719,12 @@ async function loadChannel(channel) {
     name.normalize("NFC").includes(item.match.normalize("NFC"))
   );
   if (!config) {
-    showNotice("這個房間還沒有內容");
+    showNotice(t("empty"));
     return;
   }
 
   try {
-    const response = await fetch(config.file);
+    const response = await fetchChannelFile(config.file);
     if (!response.ok) {
       throw new Error("Markdown 檔案讀取失敗：" + response.status);
     }
@@ -669,7 +737,7 @@ async function loadChannel(channel) {
   } catch (error) {
     console.error(error);
     if (token === loadToken) {
-      showNotice(`內容讀取失敗\n找不到檔案：${config.file}\n請確認檔名和資料夾位置`);
+      showNotice(t("loadFailed", config.file));
     }
   }
 }
@@ -717,6 +785,35 @@ document.querySelectorAll(".channel-group .category").forEach((category) => {
     category.closest(".channel-group").classList.toggle("collapsed");
   });
 });
+
+/* ---------- Theme and language buttons ---------- */
+
+const themeButton = document.getElementById("theme-toggle");
+const langButton = document.getElementById("lang-toggle");
+
+const savedTheme = readSetting("theme");
+if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+
+themeButton.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  applyTheme(next);
+  saveSetting("theme", next);
+});
+
+function applyLanguage() {
+  langButton.textContent = LANGUAGE_LABELS[currentLang];
+}
+
+langButton.addEventListener("click", () => {
+  currentLang = LANGUAGES[(LANGUAGES.indexOf(currentLang) + 1) % LANGUAGES.length];
+  saveSetting("lang", currentLang);
+  applyLanguage();
+
+  const active = document.querySelector(".sidebar .channel.active");
+  if (active) loadChannel(active);
+});
+
+applyLanguage();
 
 const activeChannel = document.querySelector(".sidebar .channel.active");
 if (activeChannel) loadChannel(activeChannel);
