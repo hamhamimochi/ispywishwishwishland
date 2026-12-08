@@ -44,8 +44,13 @@ function normalizeContent(content) {
   return content
     .replace(/!\\\[/g, "![")
     .replace(
-      /\\?\[\[([^\]]+)\][)]*\]([)]*)/g,
-      (_, text, url) => `[unescapeMd(text)]({unescapeMd(url)})`
+      /\\?\[\[([^\]]+)\]\([^)]*\)\]\(([^)]*)\)/g,
+      (_, text, url) => `[${unescapeMd(text)}](${unescapeMd(url)})`
+    )
+    .replace(
+      /!?\[([^\]\n]*)\]\(([^)\n]*)\)\][ \t]*\r?\n?[ \t]*\(([^)\n]+)\)/g,
+      (_, text, inner, outer) =>
+        /^https?:/i.test(outer) ? `[![${text}](${inner})](${outer})` : `![${text}](${inner})`
     )
     .replace(/^\s*\\?-{3,}\s*$/gm, "");
 }
@@ -65,7 +70,7 @@ function formatTimestamp(raw) {
   else if (period === "下午") period = "PM";
   else if (!period) period = hour >= 12 ? "PM" : "AM";
 
-  return `year/{Number(month)}/${Number(day)}, hour%12||12:{minute} ${period}`;
+  return `${year}/${Number(month)}/${Number(day)}, ${hour % 12 || 12}:${minute} ${period}`;
 }
 
 /* ---------- Channel matching ---------- */
@@ -227,7 +232,7 @@ function createMentionFragment(linkText) {
 }
 
 function createLink(linkText, linkUrl) {
-  const imageMatch = linkText.match(/^!\[([^\]]*)\]([)]+)$/);
+  const imageMatch = linkText.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
 
   if (imageMatch) {
     const image = document.createElement("img");
@@ -379,12 +384,12 @@ function previewText(content) {
       .map((line) => line.trim())
       .find(Boolean) || "";
 
-  if (!firstLine || firstLine.startsWith("![") || /^\[[^\]]*\](?!https?:)[)]*$/.test(firstLine)) {
+  if (!firstLine || firstLine.startsWith("![") || /^\[[^\]]*\]\((?!https?:)[^)]*\)$/.test(firstLine)) {
     return "點擊查看附件";
   }
 
   return (
-    unescapeMd(firstLine.replace(/\[([^\]]*)\][)]*/g, "$1").replace(/\*\*/g, "")) ||
+    unescapeMd(firstLine.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "")) ||
     "點擊查看附件"
   );
 }
@@ -609,7 +614,7 @@ function updateSearchNav() {
   const { hits, index } = searchState;
 
   searchNav.hidden = !hasQuery;
-  searchCount.textContent = hits.length ? `index+1/{hits.length}` : "0/0";
+  searchCount.textContent = hits.length ? `${index + 1}/${hits.length}` : "0/0";
   searchNav.querySelectorAll(".nav-btn").forEach((button, i) => {
     button.disabled = i < 2 && !hits.length;
   });
@@ -720,4 +725,3 @@ document.querySelectorAll(".channel-group .category").forEach((category) => {
 
 const activeChannel = document.querySelector(".sidebar .channel.active");
 if (activeChannel) loadChannel(activeChannel);
-
