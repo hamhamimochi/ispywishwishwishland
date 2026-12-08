@@ -41,8 +41,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-main: #1e1e22;
-    --bg-sidebar: #1a1a1e;
+    --bg-main: #202024;
+    --bg-sidebar: #1c1c20;
     --bg-server-bar: #121214;
     --bg-input: #26262b;
     --bg-message-hover: #26262a;
