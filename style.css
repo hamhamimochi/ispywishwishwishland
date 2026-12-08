@@ -86,7 +86,6 @@ body {
 
 body {
   font-family: "Chiron Hei HK", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
-    "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
   background: var(--bg-main);
   color: var(--text-normal);
 }
@@ -429,6 +428,16 @@ body {
   background: var(--bg-message-hover);
 }
 
+.message.has-reply {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg-replied);
+  box-shadow: inset 4px 0 0 var(--replied-bar);
+}
+
+.message.has-reply:hover {
+  background: var(--bg-replied-hover);
+}
 
 .message.flash {
   animation: flash 1.6s ease;
@@ -745,4 +754,3 @@ body {
     overflow-y: auto;
   }
 }
-
