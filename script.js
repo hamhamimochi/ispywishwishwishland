@@ -54,6 +54,7 @@ const TOKEN_REGEX =
 
 const NOTE_REGEX = /^（[\s\S]*?）[ \t]*$/gm;
 
+const NAME_MATCH_URL = "https://confusedlove.com/";
 const DRIVE_FILE_REGEX = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/;
 
 function unescapeMd(text) {
@@ -300,6 +301,8 @@ function createLink(linkText, linkUrl) {
     return { node: frame, block: true };
   }
 
+  if (linkUrl === NAME_MATCH_URL) return { node: createNameMatchCard(), block: true };
+
   const mention = createMentionFragment(linkText);
   if (mention) return { node: mention, block: false };
 
@@ -309,6 +312,33 @@ function createLink(linkText, linkUrl) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return { node: link, block: false };
+}
+
+function createNameMatchCard() {
+  const createPageLink = (...content) => {
+    const link = document.createElement("a");
+    link.href = "./name-match.html";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.append(...content);
+    return link;
+  };
+
+  const title = document.createElement("strong");
+  title.textContent = "두근두근위시닷컴";
+  const text = document.createElement("p");
+  text.textContent = "두근두근위시닷컴♡ 너와 나의 이름 궁합은 몇 점일까?";
+  const image = document.createElement("img");
+  image.src = "./images/match-card.png";
+  image.alt = "두근두근위시닷컴";
+
+  const card = document.createElement("div");
+  card.className = "link-card";
+  card.append(createPageLink(title), text, createPageLink(image));
+
+  const wrapper = document.createElement("div");
+  wrapper.append(createPageLink(NAME_MATCH_URL), card);
+  return wrapper;
 }
 
 function createQuote(raw) {

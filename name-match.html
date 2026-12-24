@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>두근두근위시닷컴</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --pink: #ff66c4;
+      --blue: #0088b1;
+      --red: #d1136c;
+      --ink: #201f1d;
+      --text: #403e3f;
+      --muted: #696866;
+      --line: #c9c8c6;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px 20px 140px;
+      background: #fefefe;
+      color: var(--text);
+      font: 15px/1.5 "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .page {
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: block;
+      width: 226px;
+      margin: 0 auto 34px;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      color: var(--ink);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .hint {
+      margin: 60px 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .fields {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fields input {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .fields input::placeholder {
+      color: #a6a4a1;
+    }
+
+    .fields input:focus {
+      border-color: #416165;
+      outline: none;
+    }
+
+    #partner[readonly] {
+      cursor: pointer;
+    }
+
+    .options {
+      position: absolute;
+      top: 54px;
+      left: 0;
+      z-index: 2;
+      width: calc(50% - 5px);
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-bottom: 1px solid #e2e1df;
+      background: none;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .options button:last-child {
+      border-bottom: 0;
+    }
+
+    .options button:hover,
+    .options button:focus-visible {
+      background: #fff0f9;
+      outline: none;
+    }
+
+    .submit {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 2px;
+      background: var(--pink);
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    #result {
+      padding-top: 64px;
+    }
+
+    h2 {
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    #steps {
+      display: block;
+      max-width: 100%;
+      margin: 22px auto 20px;
+      overflow: visible;
+      text-anchor: middle;
+    }
+
+    #steps text {
+      fill: var(--text);
+      font-size: 15px;
+    }
+
+    #steps .strokes {
+      fill: #8e8e8e;
+      font-size: 12px;
+    }
+
+    #steps .letter {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    #steps .one {
+      fill: var(--blue);
+    }
+
+    #steps .two {
+      fill: var(--red);
+    }
+
+    #steps line {
+      stroke: #bab9b7;
+    }
+
+    .score {
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    #message {
+      margin: 12px 0 24px;
+      font-size: 13px;
+    }
+
+    #photo {
+      display: block;
+      width: 100%;
+    }
+
+    footer {
+      margin-top: 82px;
+      padding-top: 16px;
+      border-top: 1px solid #d5d3d4;
+      color: #a6a4a1;
+      font-size: 11px;
+    }
+
+    footer strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #8e8e8e;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+    }
+
+    .banner {
+      position: fixed;
+      right: 12px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      left: 12px;
+      z-index: 3;
+      max-width: 406px;
+      margin: 0 auto;
+      border-radius: 2px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .slides img {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
+    .dots {
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .dots .active {
+      background: #ffffff;
+    }
+
+    .close {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      padding: 5px;
+      border: 0;
+      background: rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .close svg {
+      display: block;
+      stroke: #ffffff;
+      stroke-width: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slides {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <img class="logo" src="images/match-logo.png" alt="두근두근위시닷컴">
+    <h1>이름 궁합</h1>
+    <p class="lead">너와 나의 이름 궁합은 몇 점일까?</p>
+
+    <form id="form">
+      <p class="hint">상대를 고르고, 내 이름을 입력하세요</p>
+      <div class="fields">
+        <input id="partner" type="text" maxlength="10" autocomplete="off" placeholder="이름 1" aria-label="이름 1" aria-haspopup="true" aria-expanded="false" readonly>
+        <input id="mine" type="text" maxlength="10" autocomplete="off" placeholder="이름 2" aria-label="이름 2">
+        <div class="options" id="options" hidden></div>
+      </div>
+      <button class="submit" type="submit">결과 확인</button>
+    </form>
+
+    <section id="result" aria-live="polite" hidden>
+      <h2 id="title"></h2>
+      <svg id="steps" aria-hidden="true"></svg>
+      <div class="score" id="score"></div>
+      <p id="message"></p>
+      <img id="photo" alt="">
+    </section>
+
+    <footer>
+      <strong>NCT WISH — NAME MATCH</strong>
+      두근두근위시닷컴<br>
+      粉絲製作的紀念頁，不是官方網站
+    </footer>
+  </main>
+
+  <aside class="banner" id="banner">
+    <div class="slides" id="slides">
+      <img src="images/match-banner1.jpg" alt="NCT WISH The 4th Mini Album 'I SPY'">
+      <img src="images/match-banner3.jpg" alt="여 여 여 여 여보세요?">
+    </div>
+    <div class="dots" id="dots"><span class="active"></span><span></span></div>
+    <button class="close" id="close" type="button" aria-label="닫기">
+      <svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg>
+    </button>
+  </aside>
+
+  <script>
+    const MEMBERS = {
+      오시온: "SION",
+      리쿠: "RIKU",
+      유우시: "YUSHI",
+      김재희: "JAEHEE",
+      료: "RYO",
+      사쿠야: "SAKUYA"
+    };
+    const CUSTOM = "직접 입력";
+
+    const RESULTS = [
+      { min: 80, photo: "v3", text: (name) => `퍼펙트. ${name}님과 운명입니다` },
+      { min: 50, photo: "v2", text: (name) => `꽤 잘 맞는 사이. ${name}님과 이 정도면 자랑해도 괜찮습니다` },
+      { min: 0, photo: "v1", text: (name) => `아직은 알아가는 중, ${name}님과의 이야기는 이제 시작입니다` }
+    ];
+
+    const INITIAL = [1, 2, 1, 2, 4, 3, 3, 4, 8, 2, 4, 1, 3, 6, 4, 2, 3, 4, 3];
+    const VOWEL = [2, 3, 3, 4, 2, 3, 3, 4, 2, 4, 5, 3, 3, 2, 4, 5, 3, 3, 1, 2, 1];
+    const FINAL = [0, 1, 2, 3, 1, 4, 4, 2, 3, 4, 6, 7, 5, 6, 7, 6, 3, 4, 6, 2, 4, 1, 3, 4, 2, 3, 4, 3];
+
+    const COLUMN = 46;
+    const ROW = 36;
+    const FIRST_ROW = 66;
+
+    const form = document.getElementById("form");
+    const partner = document.getElementById("partner");
+    const mine = document.getElementById("mine");
+    const options = document.getElementById("options");
+    const result = document.getElementById("result");
+    const steps = document.getElementById("steps");
+
+    /* ---------- Matching ---------- */
+
+    function countStrokes(char) {
+      if (!char) return 0;
+      const offset = char.charCodeAt(0) - 0xac00;
+      if (offset < 0 || offset > 11171) return 1;
+      return INITIAL[Math.floor(offset / 588)] + VOWEL[Math.floor((offset % 588) / 28)] + FINAL[offset % 28];
+    }
+
+    function matchNames(one, two) {
+      const letters = [];
+      for (let i = 0; i < Math.max(one.length, two.length); i++) letters.push(one[i], two[i]);
+
+      const rows = [letters.map(countStrokes)];
+      while (rows.at(-1).length > 2) {
+        const row = rows.at(-1);
+        rows.push(row.slice(1).map((value, i) => (row[i] + value) % 10));
+      }
+
+      const [tens, ones] = rows.at(-1);
+      return { letters, rows, score: (tens % 10) * 10 + (ones % 10) };
+    }
+
+    /* ---------- Result ---------- */
+
+    function addShape(tag, attributes, text = "") {
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attributes).forEach(([key, value]) => shape.setAttribute(key, value));
+      shape.textContent = text;
+      steps.append(shape);
+    }
+
+    function drawSteps(letters, rows) {
+      const width = letters.length * COLUMN;
+      const height = FIRST_ROW + (rows.length - 1) * ROW + 8;
+      steps.replaceChildren();
+      steps.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      steps.setAttribute("width", width);
+
+      letters.forEach((letter, i) => {
+        const x = (i + 0.5) * COLUMN;
+        const side = i % 2 ? "two" : "one";
+        if (letter) addShape("text", { x, y: 32, class: `letter ${side}` }, letter);
+        else addShape("path", {
+          d: "M0 11C-5 6.5-11.5 2-11.5-4.5C-11.5-8.5-8.5-11-5.5-11C-3-11-1-9.5 0-7.5C1-9.5 3-11 5.5-11C8.5-11 11.5-8.5 11.5-4.5C11.5 2 5 6.5 0 11Z",
+          transform: `translate(${x} 23)`,
+          class: side
+        });
+      });
+
+      rows.forEach((row, r) => row.forEach((value, i) => {
+        const x = (i + 0.5 + r / 2) * COLUMN;
+        const y = FIRST_ROW + r * ROW;
+        addShape("text", { x, y: y + 5, class: r ? "" : "strokes" }, value);
+        if (r === rows.length - 1) return;
+        if (i > 0) addShape("line", { x1: x - 5, y1: y + 8, x2: x - 18, y2: y + 26 });
+        if (i < row.length - 1) addShape("line", { x1: x + 5, y1: y + 8, x2: x + 18, y2: y + 26 });
+      }));
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const one = partner.value.normalize("NFC").replace(/\s/g, "");
+      const two = mine.value.normalize("NFC").replace(/\s/g, "");
+      if (!one) {
+        if (partner.readOnly) toggleOptions(true);
+        else partner.focus();
+        return;
+      }
+      if (!two) {
+        mine.focus();
+        return;
+      }
+
+      const { letters, rows, score } = matchNames(one, two);
+      const tier = RESULTS.find((item) => score >= item.min);
+      const member = MEMBERS[one];
+      const photo = document.getElementById("photo");
+
+      document.getElementById("title").textContent = `${one}님과 ${two}님의 이름 궁합은..`;
+      drawSteps(letters, rows);
+      document.getElementById("score").textContent = `${score}%`;
+      document.getElementById("message").textContent = tier.text(one);
+      photo.hidden = !member;
+      if (member) {
+        photo.src = `images/match-${member}-${tier.photo}.jpg`;
+        photo.alt = one;
+      }
+
+      result.hidden = false;
+      mine.blur();
+      result.scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* ---------- Partner menu ---------- */
+
+    function toggleOptions(open) {
+      options.hidden = !open;
+      partner.setAttribute("aria-expanded", open);
+    }
+
+    [...Object.keys(MEMBERS), CUSTOM].forEach((name) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.addEventListener("click", () => {
+        const custom = name === CUSTOM;
+        partner.readOnly = !custom;
+        partner.value = custom ? "" : name;
+        toggleOptions(false);
+        (custom ? partner : mine).focus();
+      });
+      options.append(button);
+    });
+
+    partner.addEventListener("click", () => toggleOptions(options.hidden));
+    partner.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || (event.key === "Enter" && partner.readOnly)) {
+        event.preventDefault();
+        toggleOptions(true);
+        options.firstElementChild.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#partner, #options, .submit")) toggleOptions(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") toggleOptions(false);
+    });
+
+    /* ---------- Banner ---------- */
+
+    let slide = 0;
+    const bannerTimer = setInterval(() => {
+      slide = 1 - slide;
+      document.getElementById("slides").style.transform = `translateX(${slide * -100}%)`;
+      [...document.getElementById("dots").children].forEach((dot, i) => dot.classList.toggle("active", i === slide));
+    }, 4000);
+
+    document.getElementById("close").addEventListener("click", () => {
+      clearInterval(bannerTimer);
+      document.getElementById("banner").remove();
+    });
+  </script>
+</body>
+
+</html>
