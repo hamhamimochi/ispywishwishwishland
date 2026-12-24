@@ -32,7 +32,7 @@
 等一下！
 現在得專心了😬
 
-[[https://drive.google.com/file/d/1Znb3FpOKP92VPfh1ukIDpA4FINo0uAji/view?usp=drive_link](https://drive.google.com/file/d/1Znb3FpOKP92VPfh1ukIDpA4FINo0uAji/view?usp=drive_link)](https://drive.google.com/file/d/1Znb3FpOKP92VPfh1ukIDpA4FINo0uAji/view?usp=drive_link)
+[![방해하지마.jpg](방해하지마.jpg)](https://drive.google.com/file/d/1Znb3FpOKP92VPfh1ukIDpA4FINo0uAji/view?usp=drive_link)
 
 請接受告白
 請接受告白
@@ -47,7 +47,7 @@
 
 哇 天啊
 
-[[https://drive.google.com/file/d/1wH1yW9img6s3zPuwJHPIzWnJ3VB78_Ee/view?usp=drive_link](https://drive.google.com/file/d/1wH1yW9img6s3zPuwJHPIzWnJ3VB78_Ee/view?usp=drive_link)](https://drive.google.com/file/d/1wH1yW9img6s3zPuwJHPIzWnJ3VB78_Ee/view?usp=drive_link)
+[![내가이럴줄알았어.jpg](내가이럴줄알았어.jpg)](https://drive.google.com/file/d/1wH1yW9img6s3zPuwJHPIzWnJ3VB78_Ee/view?usp=drive_link)
 
 [**RYO @2026年10月2日 下午5:54**](https://discord.com/channels/1552879881732497531/1552925697851527229/1555518441484582985)
 
@@ -58,7 +58,7 @@
 
 晚安
 
-[[https://drive.google.com/file/d/1lgoIymxxt08jrOfNRIi-LAGQpRk4f00q/view?usp=drive_link](https://drive.google.com/file/d/1lgoIymxxt08jrOfNRIi-LAGQpRk4f00q/view?usp=drive_link)](https://drive.google.com/file/d/1lgoIymxxt08jrOfNRIi-LAGQpRk4f00q/view?usp=drive_link)
+[![안뇽-RYO.jpg](안뇽-RYO.jpg)](https://drive.google.com/file/d/1lgoIymxxt08jrOfNRIi-LAGQpRk4f00q/view?usp=drive_link)
 
 ---
 
@@ -66,4 +66,4 @@
 
 起床了
 
-[[https://drive.google.com/file/d/1GgiSKWg0dQgDm4M9wSeBAC3kO313D2Hj/view?usp=drive_link](https://drive.google.com/file/d/1GgiSKWg0dQgDm4M9wSeBAC3kO313D2Hj/view?usp=drive_link)](https://drive.google.com/file/d/1GgiSKWg0dQgDm4M9wSeBAC3kO313D2Hj/view?usp=drive_link)
+[![talkf_dJMcbp2UVnf_YPd1h1k8o4Z6Y1TzBoU2rk_f_d50edda8a88c.jpg](talkf_dJMcbp2UVnf_YPd1h1k8o4Z6Y1TzBoU2rk_f_d50edda8a88c.jpg)](https://drive.google.com/file/d/1GgiSKWg0dQgDm4M9wSeBAC3kO313D2Hj/view?usp=drive_link)
