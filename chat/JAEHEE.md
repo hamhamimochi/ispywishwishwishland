@@ -53,7 +53,7 @@
 呃啊
 收下吧
 
-[[https://drive.google.com/file/d/1_SHy8uJT9hTpSv3iaiGkvS009UJ5qBn4/view?usp=drive_link](https://drive.google.com/file/d/1_SHy8uJT9hTpSv3iaiGkvS009UJ5qBn4/view?usp=drive_link)](https://drive.google.com/file/d/1_SHy8uJT9hTpSv3iaiGkvS009UJ5qBn4/view?usp=drive_link)
+[![받아줘-JAEHEE.jpg](받아줘-JAEHEE.jpg)](https://drive.google.com/file/d/1_SHy8uJT9hTpSv3iaiGkvS009UJ5qBn4/view?usp=drive_link)
 
 [**JAEHEE @2026年10月2日 下午6:31**](https://discord.com/channels/1552879881732497531/1552925648199094302/1555527616918982728)
 
@@ -63,6 +63,6 @@
 
 [**JAEHEE @2026年10月3日 上午10:32**](https://discord.com/channels/1552879881732497531/1552925648199094302/1555769416413872239)
 
-[[https://drive.google.com/file/d/1h8rkopJ-9YE5alUQ9KmQf4LSEJIQAthC/view?usp=drive_link](https://drive.google.com/file/d/1h8rkopJ-9YE5alUQ9KmQf4LSEJIQAthC/view?usp=drive_link)](https://drive.google.com/file/d/1h8rkopJ-9YE5alUQ9KmQf4LSEJIQAthC/view?usp=drive_link)
+[![좋.아.jpg](좋.아.jpg)](https://drive.google.com/file/d/1h8rkopJ-9YE5alUQ9KmQf4LSEJIQAthC/view?usp=drive_link)
 
-[[https://drive.google.com/file/d/1XN2iJQXopOoVyn2Ty7Sa6TsksSifSWkR/view?usp=drive_link](https://drive.google.com/file/d/1XN2iJQXopOoVyn2Ty7Sa6TsksSifSWkR/view?usp=drive_link)](https://drive.google.com/file/d/1XN2iJQXopOoVyn2Ty7Sa6TsksSifSWkR/view?usp=drive_link)
+[![ㅁㅎ.jpg](ㅁㅎ.jpg)](https://drive.google.com/file/d/1XN2iJQXopOoVyn2Ty7Sa6TsksSifSWkR/view?usp=drive_link)
