@@ -258,7 +258,16 @@ function createLink(linkText, linkUrl) {
     const image = document.createElement("img");
     image.className = "message-image";
     image.src = resolveMediaPath(unescapeMd(imageMatch[2].trim()));
-    image.alt = imageMatch[1] || "聊天圖片";
+    image.alt = imageMatch[1].replace(/^!\[/, "") || "聊天圖片";
+
+    const driveFile = linkUrl.match(DRIVE_FILE_REGEX);
+    if (driveFile) {
+      image.referrerPolicy = "no-referrer";
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = `https://drive.google.com/thumbnail?id=${driveFile[1]}&sz=w800`;
+      };
+    }
 
     const link = document.createElement("a");
     link.href = linkUrl;
