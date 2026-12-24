@@ -26,13 +26,13 @@
 喜歡你這件事
 簡直是輕而易舉
 
-[[https://drive.google.com/file/d/1CHmb1zPBz8lEeFspgvlPun7mNA5ap1pk/view?usp=drive_link](https://drive.google.com/file/d/1CHmb1zPBz8lEeFspgvlPun7mNA5ap1pk/view?usp=drive_link)](https://drive.google.com/file/d/1CHmb1zPBz8lEeFspgvlPun7mNA5ap1pk/view?usp=drive_link)
+[![받아라.jpg](받아라.jpg)](https://drive.google.com/file/d/1CHmb1zPBz8lEeFspgvlPun7mNA5ap1pk/view?usp=drive_link)
 
 我喜歡你
 
-[[https://drive.google.com/file/d/12LtY3TPRCAAkwnOIRlvR1vvosE3_Y8R2/view?usp=drive_link](https://drive.google.com/file/d/12LtY3TPRCAAkwnOIRlvR1vvosE3_Y8R2/view?usp=drive_link)](https://drive.google.com/file/d/12LtY3TPRCAAkwnOIRlvR1vvosE3_Y8R2/view?usp=drive_link)
+[![난너좋아.jpg](난너좋아.jpg)](https://drive.google.com/file/d/12LtY3TPRCAAkwnOIRlvR1vvosE3_Y8R2/view?usp=drive_link)
 
-[[https://drive.google.com/file/d/1zpxyadFD_yeeqPgw9xDWL2iC-kFsYLj1/view?usp=drive_link](https://drive.google.com/file/d/1zpxyadFD_yeeqPgw9xDWL2iC-kFsYLj1/view?usp=drive_link)](https://drive.google.com/file/d/1zpxyadFD_yeeqPgw9xDWL2iC-kFsYLj1/view?usp=drive_link)
+[![알라뷰.jpg](알라뷰.jpg)](https://drive.google.com/file/d/1zpxyadFD_yeeqPgw9xDWL2iC-kFsYLj1/view?usp=drive_link)
 
 [**SAKUYA @2026年10月2日 下午6:05**](https://discord.com/channels/1552879881732497531/1552925743879561237/1555521070956810342)
 
@@ -46,21 +46,21 @@
 [https://www.instagram.com/reel/Dd_Oohup5pL/](https://www.instagram.com/reel/Dd_Oohup5pL/)
 ㄒㄏㄋ
 
-[[https://drive.google.com/file/d/1-LiaLIoJHQGGcb4-WPBD-O1GKWQu080-/view?usp=drive_link](https://drive.google.com/file/d/1-LiaLIoJHQGGcb4-WPBD-O1GKWQu080-/view?usp=drive_link)](https://drive.google.com/file/d/1-LiaLIoJHQGGcb4-WPBD-O1GKWQu080-/view?usp=drive_link)
+[![어눈마주쳤다.jpg](어눈마주쳤다.jpg)](https://drive.google.com/file/d/1-LiaLIoJHQGGcb4-WPBD-O1GKWQu080-/view?usp=drive_link)
 
-[[https://drive.google.com/file/d/17C9OppauSHzCrmAtpVhTGXHoo2nP7V9z/view?usp=drive_link](https://drive.google.com/file/d/17C9OppauSHzCrmAtpVhTGXHoo2nP7V9z/view?usp=drive_link)](https://drive.google.com/file/d/17C9OppauSHzCrmAtpVhTGXHoo2nP7V9z/view?usp=drive_link)
+[![나불렀어.jpg](나불렀어.jpg)](https://drive.google.com/file/d/17C9OppauSHzCrmAtpVhTGXHoo2nP7V9z/view?usp=drive_link)
 
 給你看
 [https://www.instagram.com/reel/Dd_O8N7pSOW/](https://www.instagram.com/reel/Dd_O8N7pSOW/)
 真的喜歡嗎？？？
 
-[[https://drive.google.com/file/d/1eyfkXFGQp4LjXGebYhFLNWRIy_Mm2IcU/view?usp=drive_link](https://drive.google.com/file/d/1eyfkXFGQp4LjXGebYhFLNWRIy_Mm2IcU/view?usp=drive_link)](https://drive.google.com/file/d/1eyfkXFGQp4LjXGebYhFLNWRIy_Mm2IcU/view?usp=drive_link)
+[![좋아해진심으로.jpg](좋아해진심으로.jpg)](https://drive.google.com/file/d/1eyfkXFGQp4LjXGebYhFLNWRIy_Mm2IcU/view?usp=drive_link)
 
 ---
 
 [**SAKUYA @2026年10月3日 上午10:31**](https://discord.com/channels/1552879881732497531/1552925743879561237/1555769355617308682)
 
-[[https://drive.google.com/file/d/1-1kZ094dSvl1o28R8eSJT4iZ2rrtIQGG/view?usp=drive_link](https://drive.google.com/file/d/1-1kZ094dSvl1o28R8eSJT4iZ2rrtIQGG/view?usp=drive_link)](https://drive.google.com/file/d/1-1kZ094dSvl1o28R8eSJT4iZ2rrtIQGG/view?usp=drive_link)
+[![잘잤어.jpg](잘잤어.jpg)](https://drive.google.com/file/d/1-1kZ094dSvl1o28R8eSJT4iZ2rrtIQGG/view?usp=drive_link)
 
 ❣️
 
