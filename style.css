@@ -223,7 +223,7 @@ body {
 }
 
 .lang-toggle {
-  display: flex;
+  display: none;
   flex-shrink: 0;
   padding: 2px;
   border: 0;
