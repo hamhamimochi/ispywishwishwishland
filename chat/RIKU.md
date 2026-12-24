@@ -39,7 +39,7 @@
 幸運小物：❤️
 是這樣說的呢 
 
-![_.jpg.jpg](_.jpg.jpg)
+![_.jpg](_.jpg)
 
 [![S2.jpg](S2.jpg)](https://drive.google.com/file/d/1f7BB_9QZf2pZUPeJFy-ymU5GJCg5bETs/view?usp=drive_link)
 
