@@ -3,7 +3,12 @@
 const CHANNELS = [
   { match: "사용설명서", file: "./chat/WISH LAND 使用說明書.md" },
   { match: "다들뭐해", file: "./chat/다들뭐해.md" },
-  { match: "SION", file: "./chat/SION.md" }
+  { match: "SION", file: "./chat/SION.md" },
+  { match: "RIKU", file: "./chat/RIKU.md" },
+  { match: "YUSHI", file: "./chat/YUSHI.md" },
+  { match: "JAEHEE", file: "./chat/JAEHEE.md" },
+  { match: "RYO", file: "./chat/RYO.md" },
+  { match: "SAKUYA", file: "./chat/SAKUYA.md" }
 ];
 
 const AVATAR_IMAGES = {
@@ -19,6 +24,21 @@ const AVATAR_IMAGES = {
 function resolveMediaPath(fileName) {
   if (/^https?:\/\//.test(fileName)) return fileName;
   return `./images/${fileName.split("/").pop()}`;
+}
+
+function readSetting(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function saveSetting(key, value) {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {}
 }
 
 /* ---------- Parsing ---------- */
@@ -494,6 +514,7 @@ const chatMessages = document.querySelector(".chat-messages");
 const chatHeader = document.querySelector(".chat-header");
 
 let loadToken = 0;
+let language = readSetting("language") === "ko" ? "ko" : "zh";
 
 function setHeaderTitle(text) {
   const textNode = [...chatHeader.childNodes].find(
@@ -646,6 +667,14 @@ function resetSearch() {
   runSearch();
 }
 
+async function fetchChat(file) {
+  if (language === "ko") {
+    const response = await fetch(file.replace("./chat/", "./chat/ko/"));
+    if (response.ok) return response;
+  }
+  return fetch(file);
+}
+
 async function loadChannel(channel) {
   const token = ++loadToken;
   const name = channel.textContent.replace(/\s+/g, " ").trim();
@@ -661,7 +690,7 @@ async function loadChannel(channel) {
   }
 
   try {
-    const response = await fetch(config.file);
+    const response = await fetchChat(config.file);
     if (!response.ok) {
       throw new Error("Markdown 檔案讀取失敗：" + response.status);
     }
@@ -722,6 +751,44 @@ document.querySelectorAll(".channel-group .category").forEach((category) => {
     category.closest(".channel-group").classList.toggle("collapsed");
   });
 });
+
+/* ---------- Theme ---------- */
+
+const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme() {
+  const deviceTheme = deviceDark.matches ? "dark" : "light";
+  document.documentElement.dataset.theme = readSetting("theme") || deviceTheme;
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const deviceTheme = deviceDark.matches ? "dark" : "light";
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  saveSetting("theme", root.dataset.theme === deviceTheme ? null : root.dataset.theme);
+});
+
+deviceDark.addEventListener("change", applyTheme);
+
+/* ---------- Language ---------- */
+
+const langToggle = document.getElementById("lang-toggle");
+
+function updateLangToggle() {
+  langToggle.querySelectorAll("span").forEach((item) => {
+    item.classList.toggle("active", item.dataset.lang === language);
+  });
+}
+
+langToggle.addEventListener("click", () => {
+  language = language === "ko" ? "zh" : "ko";
+  saveSetting("language", language);
+  updateLangToggle();
+  app.classList.remove("menu-open");
+  loadChannel(document.querySelector(".sidebar .channel.active"));
+});
+
+updateLangToggle();
 
 const activeChannel = document.querySelector(".sidebar .channel.active");
 if (activeChannel) loadChannel(activeChannel);
