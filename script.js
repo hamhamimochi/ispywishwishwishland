@@ -151,6 +151,26 @@ function createInfo(username, timestamp) {
   return info;
 }
 
+function createImage(alt) {
+  const image = document.createElement("img");
+  image.className = "message-image loading";
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.alt = alt;
+  const settle = () => image.classList.remove("loading");
+  image.addEventListener("load", settle);
+  image.addEventListener("error", settle);
+  return image;
+}
+
+function scrollToCenter(target) {
+  const scroll = () => target.scrollIntoView({ behavior: "smooth", block: "center" });
+  const options = { capture: true, once: true };
+  document.addEventListener("scrollend", scroll, options);
+  setTimeout(() => document.removeEventListener("scrollend", scroll, options), 2000);
+  scroll();
+}
+
 function createMedia(alt, fileName) {
   fileName = unescapeMd(fileName);
   alt = unescapeMd(alt);
@@ -165,10 +185,8 @@ function createMedia(alt, fileName) {
     return video;
   }
 
-  const image = document.createElement("img");
-  image.className = "message-image";
+  const image = createImage(alt || "聊天圖片");
   image.src = resolveMediaPath(fileName);
-  image.alt = alt || "聊天圖片";
   return image;
 }
 
@@ -256,10 +274,8 @@ function createLink(linkText, linkUrl) {
   const imageMatch = linkText.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
 
   if (imageMatch) {
-    const image = document.createElement("img");
-    image.className = "message-image";
+    const image = createImage(imageMatch[1].replace(/^!\[/, "") || "聊天圖片");
     const localSrc = resolveMediaPath(unescapeMd(imageMatch[2].trim()));
-    image.alt = imageMatch[1].replace(/^!\[/, "") || "聊天圖片";
 
     const driveFile = linkUrl.match(DRIVE_FILE_REGEX);
     if (driveFile) {
@@ -282,10 +298,8 @@ function createLink(linkText, linkUrl) {
   }
 
   if (linkUrl.includes("drive.google.com/file/d/1LgVqW2z1ur3rzaysvCNsV3KIzHIhDsy0")) {
-    const image = document.createElement("img");
-    image.className = "message-image";
+    const image = createImage("이게뭔데.gif");
     image.src = "./images/이게뭔데.gif";
-    image.alt = "이게뭔데.gif";
     return { node: image, block: true };
   }
 
@@ -531,7 +545,7 @@ function renderMessages(markdown, container) {
         createReply(msg.replyTo, messages[targetIndex], () => {
           const target = elements[targetIndex];
           if (!target) return;
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          scrollToCenter(target);
           target.classList.remove("flash");
           void target.offsetWidth;
           target.classList.add("flash");
@@ -689,7 +703,7 @@ function showHit(index) {
 
   searchState.index = (index + hits.length) % hits.length;
   hits.forEach((mark, i) => mark.classList.toggle("current", i === searchState.index));
-  hits[searchState.index].scrollIntoView({ behavior: "smooth", block: "center" });
+  scrollToCenter(hits[searchState.index]);
   updateSearchNav();
 }
 

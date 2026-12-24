@@ -716,6 +716,12 @@ body {
   margin: 8px 0;
 }
 
+.message-image.loading {
+  width: min(300px, 100%);
+  height: 300px;
+  background: var(--bg-embed);
+}
+
 .empty-notice {
   padding: 48px 16px;
   color: var(--text-muted);
