@@ -22,7 +22,7 @@
 [![뭐해.jpg](뭐해.jpg)](https://drive.google.com/file/d/1lvc3AuPmcwXWZ3eFu-_ppgBV8o4k8-3E/view?usp=drive_link)
 
 哈哈哈
-[https://www.instagram.com/reel/Dd_GG7KpszX/?stkn=MWg2Y3I1ZGV3ODRsbA==](https://www.instagram.com/reel/Dd_GG7KpszX/?stkn=MWg2Y3I1ZGV3ODRsbA==)
+[https://www.instagram.com/reel/Dd_GG7KpszX/?stkn=MWg2Y3I1ZGV3ODRsbA==](https://loverboysareondiscord.vercel.app/ispy.html)
 你也快出來吧哈哈
 嗯
 

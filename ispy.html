@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ispy_ushiii｜WISH LAND</title>
+  <script>
+    (() => {
+      let theme = null;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch {}
+      const deviceTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme || deviceTheme;
+    })();
+  </script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap");
+
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #0c1014;
+      --muted: #6a717a;
+      --line: #dbdfe4;
+      --tile: #eceef0;
+      --button: #eceef0;
+      --primary: #4a5df9;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c1014;
+      --card: #212328;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+      --line: #2b3036;
+      --tile: #25292e;
+      --button: #25292e;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.45 "Chiron Hei HK", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 52px;
+      padding: 0 16px;
+      background: var(--bg);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .back {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 12px 28px;
+      padding: 12px 16px 20px;
+    }
+
+    .avatar {
+      width: 86px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      border-top: 1px solid var(--line);
+      padding-top: 2px;
+    }
+
+    .tile {
+      position: relative;
+      padding: 0;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--tile);
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .missing {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      background: var(--tile);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .note {
+      margin: 0;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    dialog {
+      width: min(420px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      background: var(--card);
+      color: var(--text);
+      overflow-y: auto;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .share {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 28px 24px 20px;
+      text-align: center;
+    }
+
+    .share p {
+      margin: 4px 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .action {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      background: var(--button);
+      font-weight: 600;
+    }
+
+    .action.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .post-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+
+    .post-head .avatar {
+      width: 32px;
+      font-size: 0;
+    }
+
+    .post-head .close {
+      width: 32px;
+      height: 32px;
+      margin-left: auto;
+      background: transparent;
+      font-size: 18px;
+    }
+
+    .post-photo {
+      position: relative;
+      background: var(--tile);
+    }
+
+    .slides {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .slides::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .slide .photo {
+      height: auto;
+      max-height: 65dvh;
+      object-fit: contain;
+    }
+
+    .slide .missing {
+      aspect-ratio: 3 / 4;
+      max-height: 55dvh;
+    }
+
+    .arrow {
+      position: absolute;
+      top: calc(50% - 16px);
+      width: 32px;
+      height: 32px;
+      padding: 0 0 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: #0c1014;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .previous {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .counter {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      height: 20px;
+      color: #ffffff;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+    }
+
+    .post-text {
+      padding: 12px 14px 18px;
+      white-space: pre-line;
+    }
+
+    .post-text time {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="top">
+      <a class="back" href="./" aria-label="回到 WISH LAND">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 4l-8 8 8 8" />
+        </svg>
+      </a>
+      <span data-username></span>
+    </header>
+
+    <section class="profile">
+      <div class="avatar"></div>
+      <div class="stats">
+        <strong data-username></strong>
+        <span><b id="post-count"></b> 貼文</span>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+    <p class="note">粉絲製作的紀念頁，不是 Instagram 官方頁面</p>
+  </main>
+
+  <dialog id="share-dialog">
+    <div class="share">
+      <div class="avatar"></div>
+      <p id="share-text"></p>
+      <button class="action primary" id="open-profile" type="button">查看個人檔案</button>
+      <a class="action" id="open-reel" target="_blank" rel="noopener noreferrer">觀看原本的 Reel</a>
+    </div>
+  </dialog>
+
+  <dialog id="post-dialog">
+    <div class="post-head">
+      <div class="avatar"></div>
+      <span data-username></span>
+      <button class="close" id="close-post" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="post-photo">
+      <div class="slides" id="slides"></div>
+      <button class="arrow previous" id="previous" type="button" aria-label="上一張">‹</button>
+      <button class="arrow next" id="next" type="button" aria-label="下一張">›</button>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="post-text" id="post-text"></div>
+  </dialog>
+
+  <script>
+    const PROFILE = {
+      username: "ispy_ushiii",
+      avatar: "./images/ispy-avatar.jpg",
+      shareText: "ispy_ushiii 跟您分享了一則 Reel",
+      reel: "https://www.instagram.com/reel/Dd_GG7KpszX/"
+    };
+
+    const POSTS = [
+      { media: ["ispy-9.mp4"], caption: "아리가또 ^_^", date: "2026/10/2" },
+      { media: ["ispy-8-1.jpg", "ispy-8-2.jpg"], caption: "귀여울 수 있을지요", date: "2026/10/2" },
+      { media: ["ispy-7.mp4"], caption: "열심히 연습 중", date: "2026/10/2" },
+      { media: ["ispy-6-1.jpg", "ispy-6-2.jpg", "ispy-6-3.jpg", "ispy-6-4.jpg"], caption: "언제올까 어디일까", date: "2026/10/2" },
+      { media: ["ispy-5-1.jpg", "ispy-5-2.jpg"], caption: "", date: "2026/10/1" },
+      { media: ["ispy-4.mp4"], caption: "프로포 즈 준비", date: "2026/10/1" },
+      { media: ["ispy-3-1.jpg", "ispy-3-2.jpg"], caption: "준비중 ^_^", date: "2026/10/1" },
+      { media: ["ispy-2.mp4"], caption: "😬〜", date: "2026/10/1" },
+      { media: ["ispy-1-1.jpg", "ispy-1-2.jpg", "ispy-1-3.jpg", "ispy-1-4.jpg"], caption: "다가오지 마세요", date: "2026/10/1" }
+    ];
+
+    const isVideo = (file) => file.endsWith(".mp4");
+
+    function createVideo(file) {
+      const video = document.createElement("video");
+      video.className = "photo";
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.poster = `./images/${file.replace(".mp4", ".jpg")}`;
+      video.src = `./images/${file}`;
+      return video;
+    }
+
+    function createIcon(path) {
+      const icon = document.createElement("span");
+      icon.className = "badge";
+      icon.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${path}" /></svg>`;
+      return icon;
+    }
+
+    function createPhoto(src, label) {
+      const image = document.createElement("img");
+      image.className = "photo";
+      image.alt = label;
+      image.onerror = () => {
+        const missing = document.createElement("div");
+        missing.className = "missing";
+        missing.textContent = label;
+        image.replaceWith(missing);
+      };
+      image.src = src;
+      return image;
+    }
+
+    function addText(parent, tag, text) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    const shareDialog = document.getElementById("share-dialog");
+    const postDialog = document.getElementById("post-dialog");
+    const slides = document.getElementById("slides");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const counter = document.getElementById("counter");
+
+    function updateSlides() {
+      const total = slides.children.length;
+      const current = Math.round(slides.scrollLeft / slides.clientWidth) + 1;
+      previous.hidden = current <= 1;
+      next.hidden = current >= total;
+      counter.hidden = total < 2;
+      counter.textContent = `${current}/${total}`;
+    }
+
+    function moveSlides(step) {
+      slides.scrollBy({ left: step * slides.clientWidth, behavior: "smooth" });
+    }
+
+    slides.addEventListener("scroll", updateSlides);
+    previous.addEventListener("click", () => moveSlides(-1));
+    next.addEventListener("click", () => moveSlides(1));
+    postDialog.addEventListener("close", () => slides.replaceChildren());
+
+    document.querySelectorAll("[data-username]").forEach((item) => {
+      item.textContent = PROFILE.username;
+    });
+    document.querySelectorAll(".avatar").forEach((item) => {
+      item.append(createPhoto(PROFILE.avatar, "Y"));
+    });
+
+    document.getElementById("post-count").textContent = POSTS.length;
+    document.getElementById("share-text").textContent = PROFILE.shareText;
+    document.getElementById("open-reel").href = PROFILE.reel;
+
+    POSTS.forEach((post, index) => {
+      const label = `照片 ${POSTS.length - index}`;
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "tile";
+      const video = isVideo(post.media[0]);
+      tile.setAttribute("aria-label", label);
+      tile.append(createPhoto(`./images/${post.media[0].replace(".mp4", ".jpg")}`, label));
+      if (video) tile.append(createIcon("M7 4.5v15l12-7.5z"));
+      else if (post.media.length > 1) tile.append(createIcon("M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"));
+      tile.addEventListener("click", () => {
+        slides.replaceChildren(
+          ...post.media.map((file, i) => {
+            const slide = document.createElement("div");
+            slide.className = "slide";
+            slide.append(isVideo(file) ? createVideo(file) : createPhoto(`./images/${file}`, `${label}-${i + 1}`));
+            return slide;
+          })
+        );
+        const text = document.getElementById("post-text");
+        text.replaceChildren(post.caption);
+        addText(text, "time", post.date);
+        postDialog.showModal();
+        slides.scrollLeft = 0;
+        updateSlides();
+      });
+      document.getElementById("grid").append(tile);
+    });
+
+    document.getElementById("open-profile").addEventListener("click", () => shareDialog.close());
+    document.getElementById("close-post").addEventListener("click", () => postDialog.close());
+    postDialog.addEventListener("click", (event) => {
+      if (event.target === postDialog) postDialog.close();
+    });
+
+    shareDialog.showModal();
+  </script>
+</body>
+
+</html>
