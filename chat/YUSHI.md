@@ -15,11 +15,11 @@
 
 ![유우시입니다.jpg](%EC%9C%A0%EC%9A%B0%EC%8B%9C%EC%9E%85%EB%8B%88%EB%8B%A4.jpg)
 
-[[https://drive.google.com/file/d/1CxmNaUi4MMDJCtyw-LPJjhvJvNTp10Iw/view?usp=drive_link](https://drive.google.com/file/d/1CxmNaUi4MMDJCtyw-LPJjhvJvNTp10Iw/view?usp=drive_link)](https://drive.google.com/file/d/1CxmNaUi4MMDJCtyw-LPJjhvJvNTp10Iw/view?usp=drive_link)
+[![고항.jpg](고항.jpg)](https://drive.google.com/file/d/1CxmNaUi4MMDJCtyw-LPJjhvJvNTp10Iw/view?usp=drive_link)
 
 在幹嘛？
 
-[[https://drive.google.com/file/d/1lvc3AuPmcwXWZ3eFu-_ppgBV8o4k8-3E/view?usp=drive_link](https://drive.google.com/file/d/1lvc3AuPmcwXWZ3eFu-_ppgBV8o4k8-3E/view?usp=drive_link)](https://drive.google.com/file/d/1lvc3AuPmcwXWZ3eFu-_ppgBV8o4k8-3E/view?usp=drive_link)
+[![뭐해.jpg](뭐해.jpg)](https://drive.google.com/file/d/1lvc3AuPmcwXWZ3eFu-_ppgBV8o4k8-3E/view?usp=drive_link)
 
 哈哈哈
 [https://www.instagram.com/reel/Dd_GG7KpszX/?stkn=MWg2Y3I1ZGV3ODRsbA==](https://www.instagram.com/reel/Dd_GG7KpszX/?stkn=MWg2Y3I1ZGV3ODRsbA==)
@@ -35,13 +35,13 @@
 
 現在幾點了〜
 
-[[https://drive.google.com/file/d/1SkGkM9mVO3_iQZ-bZLzRUqV41wcu7lYU/view?usp=drive_link](https://drive.google.com/file/d/1SkGkM9mVO3_iQZ-bZLzRUqV41wcu7lYU/view?usp=drive_link)](https://drive.google.com/file/d/1SkGkM9mVO3_iQZ-bZLzRUqV41wcu7lYU/view?usp=drive_link)
+[![IMG_1449.jpg](IMG_1449.jpg)](https://drive.google.com/file/d/1SkGkM9mVO3_iQZ-bZLzRUqV41wcu7lYU/view?usp=drive_link)
 
 [**YUSHI @2026年10月2日 下午6:48**](https://discord.com/channels/1552879881732497531/1552925598374953010/1555531821054435380)
 
 喜歡～
 
-[[https://drive.google.com/file/d/12qIHgNQdujFDJZhlMgcBHoLnH-1N1thr/view?usp=drive_link](https://drive.google.com/file/d/12qIHgNQdujFDJZhlMgcBHoLnH-1N1thr/view?usp=drive_link)](https://drive.google.com/file/d/12qIHgNQdujFDJZhlMgcBHoLnH-1N1thr/view?usp=drive_link)
+[![IMG_2931.jpg](IMG_2931.jpg)](https://drive.google.com/file/d/12qIHgNQdujFDJZhlMgcBHoLnH-1N1thr/view?usp=drive_link)
 
 ---
 
@@ -49,4 +49,4 @@
 
 @everyone Good Morning
 
-[[https://drive.google.com/file/d/1iwkBoRZI2YxnekkEAXPwdp0ITzPpH2IK/view?usp=drive_link](https://drive.google.com/file/d/1iwkBoRZI2YxnekkEAXPwdp0ITzPpH2IK/view?usp=drive_link)](https://drive.google.com/file/d/1iwkBoRZI2YxnekkEAXPwdp0ITzPpH2IK/view?usp=drive_link)
+[![번쩍.jpg](번쩍.jpg)](https://drive.google.com/file/d/1iwkBoRZI2YxnekkEAXPwdp0ITzPpH2IK/view?usp=drive_link)
