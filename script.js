@@ -301,6 +301,10 @@ function createLink(linkText, linkUrl) {
     return { node: frame, block: true };
   }
 
+  if (linkUrl.startsWith("https://drive.google.com/")) {
+    return { node: createFileCard(unescapeMd(linkText), linkUrl), block: true };
+  }
+
   if (linkUrl === NAME_MATCH_URL) return { node: createNameMatchCard(), block: true };
 
   const mention = createMentionFragment(linkText);
@@ -312,6 +316,30 @@ function createLink(linkText, linkUrl) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return { node: link, block: false };
+}
+
+function createFileCard(linkText, linkUrl) {
+  const card = document.createElement("a");
+  card.className = "file-card";
+  card.href = linkUrl;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+  card.innerHTML = `
+    <svg class="file-icon" viewBox="0 0 30 40" aria-hidden="true">
+      <path fill="#d3d6fd" d="M3 0h17l10 10v27a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/>
+      <path fill="#939bf9" d="M20 0l10 10h-7a3 3 0 0 1-3-3z"/>
+      <path fill="#5865f2" d="M12 4h3v3h-3zM15 7h3v3h-3zM12 10h3v3h-3zM15 13h3v3h-3zM12 16h3v3h-3zM12 21h6v9h-6z"/>
+      <path fill="#d3d6fd" d="M14 25h2v3h-2z"/>
+    </svg>
+    <span class="file-info">
+      <span class="file-name message-text"></span>
+      <span class="file-source">Google Drive</span>
+    </span>
+    <svg class="file-download" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
+    </svg>`;
+  card.querySelector(".file-name").textContent = linkText.replace(/\s*-\s*Google Drive\s*$/i, "").trim();
+  return card;
 }
 
 function createNameMatchCard() {
