@@ -337,6 +337,7 @@ function createNameMatchCard() {
   card.append(createPageLink(title), text, createPageLink(image));
 
   const wrapper = document.createElement("div");
+  wrapper.className = "message-text";
   wrapper.append(createPageLink(NAME_MATCH_URL), card);
   return wrapper;
 }
