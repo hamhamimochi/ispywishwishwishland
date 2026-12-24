@@ -257,7 +257,7 @@ function createLink(linkText, linkUrl) {
   if (imageMatch) {
     const image = document.createElement("img");
     image.className = "message-image";
-    image.src = resolveMediaPath(unescapeMd(imageMatch[2].trim()));
+    const localSrc = resolveMediaPath(unescapeMd(imageMatch[2].trim()));
     image.alt = imageMatch[1].replace(/^!\[/, "") || "聊天圖片";
 
     const driveFile = linkUrl.match(DRIVE_FILE_REGEX);
@@ -265,8 +265,11 @@ function createLink(linkText, linkUrl) {
       image.referrerPolicy = "no-referrer";
       image.onerror = () => {
         image.onerror = null;
-        image.src = `https://drive.google.com/thumbnail?id=${driveFile[1]}&sz=w800`;
+        image.src = localSrc;
       };
+      image.src = `https://drive.google.com/thumbnail?id=${driveFile[1]}&sz=w800`;
+    } else {
+      image.src = localSrc;
     }
 
     const link = document.createElement("a");
