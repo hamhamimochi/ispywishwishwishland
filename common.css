@@ -42,11 +42,11 @@
 }
 
 :root[data-theme="dark"] {
-  --bg-main: #202024;
-  --bg-sidebar: #1c1c20;
-  --bg-server-bar: #121214;
-  --bg-input: #26262b;
-  --bg-message-hover: #26262a;
+  --bg-main: #1A1A1E;
+  --bg-sidebar: #141417;
+  --bg-server-bar: #0E0E10;
+  --bg-input: #232328;
+  --bg-message-hover: #222226;
   --bg-channel-hover: #25252a;
   --bg-channel-active: #2e2e33;
   --bg-note: #2f2f35;
@@ -57,7 +57,7 @@
   --text-strong: #f2f3f5;
   --text-muted: #9a9ca6;
   --text-timestamp: #9a9ca6;
-  --text-username: #677C89;
+  --text-username: #8FA6B4;
   --text-link: #00a8fc;
   --text-server: #67c879;
 
