@@ -42,29 +42,29 @@
 }
 
 :root[data-theme="dark"] {
-  --bg-main: #1A1A1E;
-  --bg-sidebar: #141417;
-  --bg-server-bar: #0E0E10;
-  --bg-input: #26262b;
-  --bg-message-hover: #222226;
-  --bg-channel-hover: #25252a;
-  --bg-channel-active: #2e2e33;
-  --bg-note: #2f2f35;
-  --bg-embed: #121214;
-  --bg-card: #26262b;
+  --bg-main: #323339;
+  --bg-sidebar: #2B2C31;
+  --bg-server-bar: #242529;
+  --bg-input: #3A3B42;
+  --bg-message-hover: #383940;
+  --bg-channel-hover: #35363C;
+  --bg-channel-active: #3F4047;
+  --bg-note: #3F4047;
+  --bg-embed: #2A2B30;
+  --bg-card: #2B2C31;
 
   --text-normal: #dbdee1;
   --text-strong: #f2f3f5;
-  --text-muted: #9a9ca6;
-  --text-timestamp: #9a9ca6;
-  --text-username: #8FA6B4;
+  --text-muted: #A9ABB5;
+  --text-timestamp: #A9ABB5;
+  --text-username: #9DBBCC;
   --text-link: #00a8fc;
   --text-server: #67c879;
 
-  --border: #2a2a2f;
-  --quote-bar: #4e5058;
-  --reply-line: #4e5058;
-  --scrollbar: #2f2f35;
+  --border: #42434A;
+  --quote-bar: #5C5E67;
+  --reply-line: #5C5E67;
+  --scrollbar: #4A4B53;
   --bg-replied: rgba(240, 178, 50, 0.08);
   --bg-replied-hover: rgba(240, 178, 50, 0.12);
   --reply-name: #f0b232;
