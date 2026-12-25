@@ -173,7 +173,31 @@ function createMedia(alt, fileName) {
     return video;
   }
 
-  return createImage(resolveMediaPath(fileName), alt || "聊天圖片", "message-image");
+  const image = createImage(resolveMediaPath(fileName), alt || "聊天圖片", "message-image zoomable");
+  image.tabIndex = 0;
+  image.setAttribute("role", "button");
+  image.addEventListener("click", () => openPhoto(image));
+  image.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    openPhoto(image);
+  });
+  return image;
+}
+
+const photoViewer = document.createElement("dialog");
+photoViewer.className = "photo-viewer";
+photoViewer.addEventListener("click", () => photoViewer.close());
+document.body.append(photoViewer);
+
+function openPhoto(image) {
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "photo-close";
+  close.setAttribute("aria-label", "關閉");
+  close.textContent = "✕";
+  photoViewer.replaceChildren(createImage(image.src, image.alt), close);
+  photoViewer.showModal();
 }
 
 function createMention(text) {
@@ -561,9 +585,6 @@ function groupImages(messageContent, pairAll) {
     row.className = group.length === 3 ? "image-row image-trio" : "image-row";
     node.before(row);
     row.append(...group);
-    image.addEventListener("load", () => {
-      row.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
-    });
   });
 }
 

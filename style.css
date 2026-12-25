@@ -742,6 +742,48 @@ body {
   margin: 8px 0;
 }
 
+.zoomable {
+  cursor: zoom-in;
+}
+
+.photo-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+  touch-action: pinch-zoom;
+}
+
+.photo-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.photo-viewer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
 .image-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -753,7 +795,7 @@ body {
 .image-row .message-image {
   width: 100%;
   max-height: none;
-  aspect-ratio: var(--ratio, 3 / 4);
+  aspect-ratio: 3 / 4;
   margin: 0;
   object-fit: cover;
 }
