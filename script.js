@@ -454,7 +454,9 @@ function renderContent(rawContent, messageContent) {
   TOKEN_REGEX.lastIndex = 0;
 
   while ((match = TOKEN_REGEX.exec(content)) !== null) {
-    addText(content.slice(lastIndex, match.index));
+    const gap = content.slice(lastIndex, match.index);
+    const previousBlock = paragraph ? null : messageContent.lastElementChild;
+    addText(gap);
 
     if (match[1] !== undefined) {
       addBlock(createMedia(match[1], match[2].trim()));
@@ -467,6 +469,12 @@ function renderContent(rawContent, messageContent) {
     } else {
       const quote = createQuote(match[7]);
       if (quote) addBlock(quote);
+    }
+
+    /* Photos written on the same line are shown side by side */
+    const block = messageContent.lastElementChild;
+    if (/^[ \t]*$/.test(gap) && previousBlock && block !== previousBlock) {
+      block.dataset.sameLine = "";
     }
 
     lastIndex = TOKEN_REGEX.lastIndex;
@@ -568,13 +576,21 @@ function createDateDivider(date) {
 
 function groupImages(messageContent, pairAll) {
   const getImage = (node) =>
-    node?.matches(".message-image") ? node : node?.querySelector(":scope > .message-image");
+    node?.matches("img.message-image") ? node : node?.querySelector(":scope > .message-image");
 
   [...messageContent.children].forEach((node) => {
     const image = node.parentNode === messageContent && getImage(node);
     if (!image) return;
 
-    const size = pairAll ? 2 : PHOTO_GROUPS[image.alt.normalize("NFC")];
+    let sameLine = 1;
+    let next = node.nextElementSibling;
+    while (getImage(next) && next.dataset.sameLine !== undefined) {
+      sameLine += 1;
+      next = next.nextElementSibling;
+    }
+
+    let size = pairAll ? 2 : PHOTO_GROUPS[image.alt.normalize("NFC")];
+    if (sameLine > 1) size = sameLine === 3 ? 3 : 2;
     const group = [node];
     while (group.length < size && getImage(group.at(-1).nextElementSibling)) {
       group.push(group.at(-1).nextElementSibling);
