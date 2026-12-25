@@ -6,19 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>ispy_ushiii｜WISH LAND</title>
-  <script>
-    (() => {
-      let theme = null;
-      try {
-        theme = localStorage.getItem("theme");
-      } catch {}
-      const deviceTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = theme || deviceTheme;
-    })();
-  </script>
+  <script src="common.js"></script>
+  <link rel="stylesheet" href="common.css">
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap");
-
     :root {
       --bg: #ffffff;
       --card: #ffffff;
@@ -42,15 +32,11 @@
       color-scheme: dark;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
       background: var(--bg);
       color: var(--text);
-      font: 14px/1.45 "Chiron Hei HK", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
     }
 
     button {
@@ -111,6 +97,10 @@
       font-size: 18px;
     }
 
+    .bio {
+      margin-top: 4px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -145,12 +135,9 @@
       text-align: center;
     }
 
-    .note {
-      margin: 0;
+    .site-note {
       padding: 24px 16px 40px;
       color: var(--muted);
-      font-size: 12px;
-      text-align: center;
     }
 
     dialog {
@@ -283,10 +270,6 @@
       font-size: 12px;
     }
 
-    [hidden] {
-      display: none;
-    }
-
     .badge {
       position: absolute;
       top: 6px;
@@ -326,12 +309,12 @@
       <div class="stats">
         <strong data-username></strong>
         <span><b id="post-count"></b> 貼文</span>
-<div style="margin-top: 4px">🤫</div>
+        <div class="bio">🤫</div>
       </div>
     </section>
 
     <section class="grid" id="grid"></section>
-    <p class="note">粉絲製作的備份頁面。原帳號：<a href="https://www.instagram.com/ispy_ushiii" target="_blank" rel="noopener noreferrer" style="color: inherit">@ispy_ushiii</a>
+    <p class="site-note">粉絲製作的備份頁面。原帳號：<a href="https://www.instagram.com/ispy_ushiii" target="_blank" rel="noopener noreferrer">@ispy_ushiii</a></p>
   </main>
 
   <dialog id="share-dialog">
@@ -399,16 +382,13 @@
     }
 
     function createPhoto(src, label) {
-      const image = document.createElement("img");
-      image.className = "photo";
-      image.alt = label;
+      const image = createImage(src, label, "photo");
       image.onerror = () => {
         const missing = document.createElement("div");
         missing.className = "missing";
         missing.textContent = label;
         image.replaceWith(missing);
       };
-      image.src = src;
       return image;
     }
 

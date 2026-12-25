@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+
+/* ---------- Colors ---------- */
+:root {
+  --bg-main: #ffffff;
+  --bg-sidebar: #f2f3f5;
+  --bg-server-bar: #e3e5e8;
+  --bg-input: #e3e5e8;
+  --bg-message-hover: #f7f8f9;
+  --bg-channel-hover: #e8e9eb;
+  --bg-channel-active: #d9dadc;
+  --bg-note: #eceef0;
+  --bg-embed: #e3e5e8;
+  --bg-card: #ffffff;
+
+  --text-normal: #313338;
+  --text-strong: #060607;
+  --text-muted: #5c5e66;
+  --text-timestamp: #6d6f78;
+  --text-username: #677C89;
+  --text-link: #006ce7;
+  --text-server: #248045;
+
+  --border: #e3e5e8;
+  --quote-bar: #c4c9ce;
+  --reply-line: #c4c9ce;
+  --scrollbar: #c4c9ce;
+  --flash: rgba(240, 178, 50, 0.22);
+  --bg-replied: #fbf3e2;
+  --bg-replied-hover: #f8ecd3;
+  --replied-bar: #f0b232;
+  --reply-name: #c49a2c;
+
+  --mention-bg: rgba(88, 101, 242, 0.15);
+  --mention-text: #3c45a5;
+  --mention-hover-bg: #5865f2;
+  --mention-hover-text: #ffffff;
+
+  --accent: #eb20b5;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-main: #202024;
+  --bg-sidebar: #1c1c20;
+  --bg-server-bar: #121214;
+  --bg-input: #26262b;
+  --bg-message-hover: #26262a;
+  --bg-channel-hover: #25252a;
+  --bg-channel-active: #2e2e33;
+  --bg-note: #2f2f35;
+  --bg-embed: #121214;
+  --bg-card: #26262b;
+
+  --text-normal: #dbdee1;
+  --text-strong: #f2f3f5;
+  --text-muted: #9a9ca6;
+  --text-timestamp: #9a9ca6;
+  --text-username: #677C89;
+  --text-link: #00a8fc;
+  --text-server: #67c879;
+
+  --border: #2a2a2f;
+  --quote-bar: #4e5058;
+  --reply-line: #4e5058;
+  --scrollbar: #2f2f35;
+  --bg-replied: rgba(240, 178, 50, 0.08);
+  --bg-replied-hover: rgba(240, 178, 50, 0.12);
+  --reply-name: #f0b232;
+
+  --mention-bg: rgba(88, 101, 242, 0.3);
+  --mention-text: #c9cdfb;
+
+  color-scheme: dark;
+}
+
+/* ---------- Every page ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Chiron Hei HK", "Noto Sans KR", "Segoe UI", "Microsoft JhengHei", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.site-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.site-note a {
+  color: inherit;
+}

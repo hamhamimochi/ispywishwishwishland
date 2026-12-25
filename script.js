@@ -26,21 +26,6 @@ function resolveMediaPath(fileName) {
   return `./images/${fileName.split("/").pop()}`;
 }
 
-function readSetting(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function saveSetting(key, value) {
-  try {
-    if (value) localStorage.setItem(key, value);
-    else localStorage.removeItem(key);
-  } catch {}
-}
-
 /* ---------- Parsing ---------- */
 
 const HEADER_REGEX =
@@ -53,6 +38,31 @@ const TOKEN_REGEX =
   /!\[([^\]]*)\]\(([^)\n]+)\)|\[(?!!)([^\]\n]*)\]\(((?!https?:)[^)\s]+\.(?:mov|mp4|webm|m4v|gif|jpe?g|png|webp))\)|\[([\s\S]*?)\]\((https?:\/\/[^)\s]+)\)|^(>[^\n]*(?:\n>[^\n]*)*)/gm;
 
 const NOTE_REGEX = /^（[\s\S]*?）[ \t]*$/gm;
+
+const EVERYONE_REGEX = /^\s*(?:\[@everyone[^\]]*\]\([^)\n]*\)|(?:\*\*)?@everyone)[^\n]*/;
+
+const EMOJI_LINE_REGEX =
+  /^[ \t]*(?:(?:\p{Emoji_Presentation}|[\u{1f000}-\u{1faff}]|\p{Extended_Pictographic}\ufe0f)(?:[\u{1f3fb}-\u{1f3ff}\ufe0f]|\u200d\p{Extended_Pictographic})*[ \t]*)+$/gmu;
+
+const DRIVE_ARCHIVES = {
+  "1K0CSuhEWZuSRrZT9J8ZVOZ1Xb6eRpd3h": "프사모음.zip"
+};
+
+/* First photo of each photo group outside WISH LAND messages, and how many it holds */
+const PHOTO_GROUPS = {
+  "8b7bc27ab45f3c96.jpg": 2,
+  "909212406eb66c39.jpg": 2,
+  "selfie.jpg": 2,
+  "9edf928bbd7e3c72.jpg": 2,
+  "59ee2a16d316beb4.jpg": 2,
+  "어스파ㅎ.jpg": 3,
+  "이런건어때.jpg": 2,
+  "ㅎㅋㅋ.jpg": 2,
+  "으악.jpg": 2,
+  "IMG_3213.jpg": 2,
+  "진지해.jpg": 2,
+  "어눈마주쳤다.jpg": 2
+};
 
 const NAME_MATCH_URL = "https://confusedlove.com/";
 const DRIVE_FILE_REGEX = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/;
@@ -121,9 +131,7 @@ function createAvatar(username, className = "avatar") {
 
   const avatarFile = AVATAR_IMAGES[username.toUpperCase()];
   if (avatarFile) {
-    const img = document.createElement("img");
-    img.src = `./avatars/${avatarFile}`;
-    img.alt = username;
+    const img = createImage(`./avatars/${avatarFile}`, username);
     img.onerror = () => {
       avatar.replaceChildren();
       avatar.textContent = username.charAt(0);
@@ -165,11 +173,7 @@ function createMedia(alt, fileName) {
     return video;
   }
 
-  const image = document.createElement("img");
-  image.className = "message-image";
-  image.src = resolveMediaPath(fileName);
-  image.alt = alt || "聊天圖片";
-  return image;
+  return createImage(resolveMediaPath(fileName), alt || "聊天圖片", "message-image");
 }
 
 function createMention(text) {
@@ -256,37 +260,27 @@ function createLink(linkText, linkUrl) {
   const imageMatch = linkText.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
 
   if (imageMatch) {
-    const image = document.createElement("img");
-    image.className = "message-image";
     const localSrc = resolveMediaPath(unescapeMd(imageMatch[2].trim()));
-    image.alt = imageMatch[1].replace(/^!\[/, "") || "聊天圖片";
-
+    const alt = imageMatch[1].replace(/^!\[/, "") || "聊天圖片";
     const driveFile = linkUrl.match(DRIVE_FILE_REGEX);
-    if (driveFile) {
-      image.referrerPolicy = "no-referrer";
-      image.onerror = () => {
-        image.onerror = null;
-        image.src = localSrc;
-      };
-      image.src = `https://drive.google.com/thumbnail?id=${driveFile[1]}&sz=w800`;
-    } else {
-      image.src = localSrc;
+    if (!driveFile) {
+      return { node: createNewTabLink(linkUrl, createImage(localSrc, alt, "message-image")), block: true };
     }
 
-    const link = document.createElement("a");
-    link.href = linkUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.append(image);
-    return { node: link, block: true };
+    const image = document.createElement("img");
+    image.className = "message-image";
+    image.alt = alt;
+    image.referrerPolicy = "no-referrer";
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = localSrc;
+    };
+    image.src = `https://drive.google.com/thumbnail?id=${driveFile[1]}&sz=w800`;
+    return { node: createNewTabLink(linkUrl, image), block: true };
   }
 
   if (linkUrl.includes("drive.google.com/file/d/1LgVqW2z1ur3rzaysvCNsV3KIzHIhDsy0")) {
-    const image = document.createElement("img");
-    image.className = "message-image";
-    image.src = "./images/이게뭔데.gif";
-    image.alt = "이게뭔데.gif";
-    return { node: image, block: true };
+    return { node: createImage("./images/이게뭔데.gif", "이게뭔데.gif", "message-image"), block: true };
   }
 
   const drive = linkUrl.match(DRIVE_FILE_REGEX);
@@ -310,63 +304,45 @@ function createLink(linkText, linkUrl) {
   const mention = createMentionFragment(linkText);
   if (mention) return { node: mention, block: false };
 
-  const link = document.createElement("a");
-  link.href = linkUrl;
-  link.textContent = unescapeMd(linkText);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  return { node: link, block: false };
+  return { node: createNewTabLink(linkUrl, unescapeMd(linkText)), block: false };
 }
 
 function createFileCard(linkText, linkUrl) {
-  const card = document.createElement("a");
-  card.className = "file-card";
-  card.href = linkUrl;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
+  const archiveName = DRIVE_ARCHIVES[linkUrl.match(/\/folders\/([\w-]+)/)?.[1]];
+  const card = createNewTabLink(linkUrl);
+  card.className = "card file-card";
   card.innerHTML = `
-    <svg class="file-icon" viewBox="0 0 30 40" aria-hidden="true">
-      <path fill="#d3d6fd" d="M3 0h17l10 10v27a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/>
-      <path fill="#939bf9" d="M20 0l10 10h-7a3 3 0 0 1-3-3z"/>
-      <path fill="#5865f2" d="M12 4h3v3h-3zM15 7h3v3h-3zM12 10h3v3h-3zM15 13h3v3h-3zM12 16h3v3h-3zM12 21h6v9h-6z"/>
-      <path fill="#d3d6fd" d="M14 25h2v3h-2z"/>
+    <svg class="file-icon" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="5" />
+      <path d="M6.5 8.5h9M6.5 17h21M6.5 25.5h21" />
     </svg>
     <span class="file-info">
-      <span class="file-name message-text"></span>
+      <span class="card-title message-text"></span>
       <span class="file-source">Google Drive</span>
-    </span>
-    <svg class="file-download" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
-    </svg>`;
-  card.querySelector(".file-name").textContent = linkText.replace(/\s*-\s*Google Drive\s*$/i, "").trim();
+    </span>`;
+  card.querySelector(".card-title").textContent =
+    archiveName || linkText.replace(/\s*-\s*Google Drive\s*$/i, "").trim();
   return card;
 }
 
 function createNameMatchCard() {
-  const createPageLink = (...content) => {
-    const link = document.createElement("a");
-    link.href = "./name-match.html";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.append(...content);
-    return link;
-  };
+  const pageUrl = "./name-match.html";
+  const siteName = "두근두근위시닷컴";
 
-  const title = document.createElement("strong");
-  title.textContent = "두근두근위시닷컴";
+  const title = createNewTabLink(pageUrl, siteName);
+  title.className = "card-title";
   const text = document.createElement("p");
-  text.textContent = "두근두근위시닷컴♡ 너와 나의 이름 궁합은 몇 점일까?";
-  const image = document.createElement("img");
-  image.src = "./images/match-card.png";
-  image.alt = "두근두근위시닷컴";
+  text.className = "card-text";
+  text.textContent = `${siteName}♡ 너와 나의 이름 궁합은 몇 점일까?`;
+  const image = createImage("./images/match-card.png", siteName, "card-image");
 
   const card = document.createElement("div");
-  card.className = "link-card";
-  card.append(createPageLink(title), text, createPageLink(image));
+  card.className = "card link-card";
+  card.append(title, text, createNewTabLink(pageUrl, image));
 
   const wrapper = document.createElement("div");
   wrapper.className = "message-text";
-  wrapper.append(createPageLink(NAME_MATCH_URL), card);
+  wrapper.append(createNewTabLink(pageUrl, NAME_MATCH_URL), card);
   return wrapper;
 }
 
@@ -402,7 +378,17 @@ function renderContent(rawContent, messageContent) {
   function addPlain(text) {
     if (!paragraph) text = text.replace(/^\s+/, "");
     if (!text) return;
-    appendInline(ensureParagraph(), text);
+
+    let last = 0;
+    for (const line of text.matchAll(EMOJI_LINE_REGEX)) {
+      appendInline(ensureParagraph(), text.slice(last, line.index));
+      const emoji = document.createElement("span");
+      emoji.className = "big-emoji";
+      emoji.textContent = line[0].trim();
+      ensureParagraph().append(emoji);
+      last = line.index + line[0].length;
+    }
+    appendInline(ensureParagraph(), text.slice(last));
   }
 
   function addText(text) {
@@ -533,13 +519,65 @@ function parseMessages(markdown) {
   return messages;
 }
 
-function renderMessages(markdown, container) {
-  container.replaceChildren();
+function createIntro(channelName) {
+  const intro = document.createElement("div");
+  intro.className = "channel-intro";
+  const title = document.createElement("h1");
+  title.textContent = `${channelName}에 오신 걸 환영합니다!`;
+  const text = document.createElement("p");
+  text.textContent = `${channelName} 채널의 시작이에요.`;
+  intro.append(title, text);
+  return intro;
+}
+
+function createDateDivider(date) {
+  const [year, month, day] = date.split("/").map(Number);
+  const divider = document.createElement("div");
+  divider.className = "date-divider";
+  divider.textContent = new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+  return divider;
+}
+
+function groupImages(messageContent, pairAll) {
+  const getImage = (node) =>
+    node?.matches(".message-image") ? node : node?.querySelector(":scope > .message-image");
+
+  [...messageContent.children].forEach((node) => {
+    const image = node.parentNode === messageContent && getImage(node);
+    if (!image) return;
+
+    const size = pairAll ? 2 : PHOTO_GROUPS[image.alt.normalize("NFC")];
+    const group = [node];
+    while (group.length < size && getImage(group.at(-1).nextElementSibling)) {
+      group.push(group.at(-1).nextElementSibling);
+    }
+    if (group.length < 2) return;
+
+    const row = document.createElement("div");
+    row.className = group.length === 3 ? "image-row image-trio" : "image-row";
+    node.before(row);
+    row.append(...group);
+    image.addEventListener("load", () => {
+      row.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
+    });
+  });
+}
+
+function renderMessages(markdown, container, channelName) {
+  container.replaceChildren(createIntro(channelName));
 
   const messages = parseMessages(markdown);
   const elements = [];
 
   messages.forEach((msg, index) => {
+    const date = msg.timestamp.split(",")[0];
+    const previousDate = messages[index - 1]?.timestamp.split(",")[0];
+    if (previousDate && previousDate !== date) container.append(createDateDivider(date));
+
     const message = document.createElement("div");
     message.className = "message";
 
@@ -569,11 +607,33 @@ function renderMessages(markdown, container) {
     }
 
     messageContent.append(createInfo(msg.username, msg.timestamp));
-    renderContent(msg.content, messageContent);
-
     message.append(createAvatar(msg.username), messageContent);
     container.append(message);
     elements.push(message);
+
+    const everyone = !msg.replyTo && msg.content.match(EVERYONE_REGEX);
+    let lastContent = messageContent;
+    if (everyone) {
+      message.classList.add("is-everyone");
+      renderContent(everyone[0], messageContent);
+
+      const rest = msg.content.slice(everyone[0].length).trim();
+      if (rest) {
+        const continued = document.createElement("div");
+        continued.className = "message continued";
+        lastContent = document.createElement("div");
+        lastContent.className = "message-content";
+        renderContent(rest, lastContent);
+        continued.append(lastContent);
+        container.append(continued);
+      }
+    } else {
+      renderContent(msg.content, messageContent);
+    }
+
+    const fromServer = msg.username === "WISH LAND";
+    message.classList.toggle("from-server", fromServer);
+    groupImages(lastContent, fromServer);
   });
 }
 
@@ -768,7 +828,7 @@ async function loadChannel(channel) {
     const markdown = await response.text();
     if (token !== loadToken) return;
 
-    renderMessages(markdown, messagesContainer);
+    renderMessages(markdown, messagesContainer, name.replace(/^#\s*/, "#"));
     chatMessages.scrollTop = 0;
     window.scrollTo(0, 0);
   } catch (error) {
@@ -825,21 +885,7 @@ document.querySelectorAll(".channel-group .category").forEach((category) => {
 
 /* ---------- Theme ---------- */
 
-const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-function applyTheme() {
-  const deviceTheme = deviceDark.matches ? "dark" : "light";
-  document.documentElement.dataset.theme = readSetting("theme") || deviceTheme;
-}
-
-document.getElementById("theme-toggle").addEventListener("click", () => {
-  const root = document.documentElement;
-  const deviceTheme = deviceDark.matches ? "dark" : "light";
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  saveSetting("theme", root.dataset.theme === deviceTheme ? null : root.dataset.theme);
-});
-
-deviceDark.addEventListener("change", applyTheme);
+document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 
 /* ---------- Language ---------- */
 
